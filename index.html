@@ -1,1544 +1,372 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#08090d">
 <title>Mahdi's Night</title>
-
 <style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg: #090704;
-    --purple: #d88a32;
-    --purple-soft: #f2b65d;
-    --white: #eeeeff;
-}
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-}
-
-body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-/* =========================
-   BACKGROUND
-========================= */
-
-.sky {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-
-    background:
-        radial-gradient(
-            circle at 50% 25%,
-            rgba(181,91,25,.16),
-            transparent 35%
-        ),
-        linear-gradient(
-            180deg,
-            #03030c 0%,
-            #020208 100%
-        );
-}
-
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: #fff;
-    border-radius: 50%;
-    opacity: .7;
-    animation: twinkle 3s infinite ease-in-out;
-}
-
-@keyframes twinkle {
-
-    0%, 100% {
-        opacity: .25;
-    }
-
-    50% {
-        opacity: 1;
-    }
-
-}
-
-.moon {
-    position: absolute;
-
-    top: 8%;
-    right: 12%;
-
-    width: 100px;
-    height: 100px;
-
-    border-radius: 50%;
-
-    background: #eeeefe;
-
-    box-shadow:
-        0 0 25px rgba(255,178,83,.34),
-        0 0 80px rgba(255,145,45,.12);
-}
-
-.moon::after {
-    content: "";
-
-    position: absolute;
-
-    width: 100px;
-    height: 100px;
-
-    border-radius: 50%;
-
-    background: #100b07;
-
-    left: 30px;
-    top: -12px;
-}
-
-/* =========================
-   SHOOTING STARS
-========================= */
-
-.shooting-star {
-    position: absolute;
-
-    width: 90px;
-    height: 1px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            #fff
-        );
-
-    transform: rotate(-35deg);
-
-    opacity: 0;
-
-    animation: shooting 7s infinite;
-}
-
-.shooting-star.one {
-    top: 20%;
-    left: 10%;
-}
-
-.shooting-star.two {
-    top: 35%;
-    right: 15%;
-    animation-delay: 3s;
-}
-
-@keyframes shooting {
-
-    0%, 80% {
-        opacity: 0;
-        transform:
-            translate(0,0)
-            rotate(-35deg);
-    }
-
-    83% {
-        opacity: 1;
-    }
-
-    90% {
-        opacity: 0;
-        transform:
-            translate(180px,110px)
-            rotate(-35deg);
-    }
-
-    100% {
-        opacity: 0;
-    }
-
-}
-
-/* =========================
-   CITY
-========================= */
-
-.city {
-    position: fixed;
-
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-    height: 120px;
-
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-
-    opacity: .52;
-    filter: drop-shadow(0 -3px 12px rgba(189, 93, 29, .08));
-}
-
-.building {
-    background: #05050d;
-
-    border-top:
-        1px solid
-        rgba(255,255,255,.03);
-}
-
-.building:nth-child(1) {
-    width: 7%;
-    height: 50%;
-}
-
-.building:nth-child(2) {
-    width: 9%;
-    height: 75%;
-}
-
-.building:nth-child(3) {
-    width: 6%;
-    height: 40%;
-}
-
-.building:nth-child(4) {
-    width: 10%;
-    height: 90%;
-}
-
-.building:nth-child(5) {
-    width: 8%;
-    height: 60%;
-}
-
-.building:nth-child(6) {
-    width: 12%;
-    height: 80%;
-}
-
-.building:nth-child(7) {
-    width: 7%;
-    height: 45%;
-}
-
-.building:nth-child(8) {
-    width: 10%;
-    height: 70%;
-}
-
-.building:nth-child(9) {
-    width: 8%;
-    height: 55%;
-}
-
-.building:nth-child(10) {
-    width: 10%;
-    height: 85%;
-}
-
-.building:nth-child(11) {
-    width: 8%;
-    height: 50%;
-}
-
-.building:nth-child(12) {
-    width: 10%;
-    height: 65%;
-}
-
-/* =========================
-   FRAME
-========================= */
-
-.frame {
-    position: relative;
-    z-index: 5;
-
-    width: min(1100px, 92%);
-
-    margin: 40px auto;
-
-    border:
-        1px solid
-        rgba(232,158,75,.22);
-
-    background:
-        rgba(18,12,7,.78);
-
-    backdrop-filter: blur(18px);
-
-    box-shadow:
-        0 0 60px rgba(214,115,35,.09),
-        inset 0 0 50px
-        rgba(230,145,55,.025);
-
-    display: flex;
-    flex-direction: column;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-.header {
-    height: 70px;
-
-    padding: 0 30px;
-
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    border-bottom:
-        1px solid
-        rgba(255,255,255,.06);
-}
-
-.logo {
-    font-size: 18px;
-    letter-spacing: 5px;
-    color: #fff;
-}
-
-.status {
-    font-size: 11px;
-    letter-spacing: 3px;
-
-    color:
-        rgba(238,238,254,.4);
-}
-
-/* =========================
-   CONTENT
-========================= */
-
-.content {
-    display: grid;
-
-    grid-template-columns:
-        1fr 1.5fr;
-}
-
-.left {
-    padding: 45px;
-
-    border-right:
-        1px solid
-        rgba(255,255,255,.05);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.small-title {
-    font-size: 10px;
-
-    letter-spacing: 4px;
-
-    color:
-        rgba(238,238,254,.3);
-
-    text-transform: uppercase;
-}
-
-.big-title {
-    margin-top: 15px;
-
-    font-size:
-        clamp(32px, 5vw, 65px);
-
-    font-weight: 300;
-
-    letter-spacing: -3px;
-}
-
-.subtitle {
-    margin-top: 15px;
-
-    color:
-        rgba(238,238,254,.4);
-
-    font-size: 13px;
-
-    line-height: 1.8;
-}
-
-/* =========================
-   PLAYER
-========================= */
-
-.player {
-    padding: 30px 40px;
-
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-}
-
-.track-info {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-}
-
-.track-number {
-    font-size: 11px;
-
-    letter-spacing: 3px;
-
-    color:
-        rgba(238,238,254,.35);
-}
-
-.now-playing {
-    font-size: 10px;
-
-    letter-spacing: 3px;
-
-    color: var(--purple-soft);
-}
-
-/* =========================
-   RECORD
-========================= */
-
-.record-wrap {
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    margin: 18px 0;
-}
-
-.record {
-    width: 110px;
-    height: 110px;
-
-    border-radius: 50%;
-
-    background:
-        repeating-radial-gradient(
-            circle,
-            #0b0b13 0px,
-            #0b0b13 2px,
-            #171720 3px,
-            #08080e 5px
-        );
-
-    border:
-        1px solid
-        rgba(255,255,255,.08);
-
-    box-shadow:
-        0 0 35px
-        rgba(224,139,53,.18),
-
-        inset 0 0 15px
-        rgba(255,255,255,.05);
-
-    position: relative;
-}
-
-.record::before {
-    content: "";
-
-    position: absolute;
-
-    width: 32px;
-    height: 32px;
-
-    top: 50%;
-    left: 50%;
-
-    transform:
-        translate(-50%, -50%);
-
-    border-radius: 50%;
-
-    background: #090910;
-
-    border:
-        5px solid
-        #e8a044;
-
-    box-shadow:
-        0 0 15px
-        rgba(255,173,76,.38);
-}
-
-.record.playing {
-    animation:
-        spin 5s linear infinite;
-}
-
-@keyframes spin {
-
-    to {
-        transform: rotate(360deg);
-    }
-
-}
-
-/* =========================
-   SONG TITLE
-========================= */
-
-.song-title {
-    text-align: center;
-
-    font-size: 18px;
-
-    margin-bottom: 10px;
-}
-
-/* =========================
-   LYRICS
-========================= */
-
-.lyrics-box {
-
-    height: auto;
-
-    overflow: visible;
-
-    padding: 8px 10px;
-
-    direction: rtl;
-
-    border-top:
-        1px solid
-        rgba(255,255,255,.06);
-
-    border-bottom:
-        1px solid
-        rgba(255,255,255,.06);
-}
-
-.lyrics {
-    direction: rtl;
-
-    padding: 5px;
-
-    white-space: pre-line;
-}
-
-.lyric-line {
-
-    white-space: pre-line;
-
-    text-align: center;
-
-    color:
-        rgba(225,222,255,.82);
-
-    font-size: 14px;
-
-    line-height: 1.9;
-
-    padding: 3px 8px;
-
-    cursor: default;
-
-    transition: none;
-    animation: none;
-    transform: none;
-    opacity: 1;
-
-    text-shadow:
-        0 0 12px
-        rgba(255,177,88,.16);
-}
-
-
-
-/* =========================
-   MOON DECORATION BESIDE LYRICS
-========================= */
-.lyrics > .lyric-line.lyric-decorated {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: baseline;
-    justify-content: center;
-    column-gap: 10px;
-    white-space: normal;
-    padding: 5px 4px;
-    line-height: 2.15;
-}
-
-.lyric-words {
-    display: inline;
-    white-space: pre-wrap;
-    min-width: 0;
-}
-
-.lyric-moon {
-    display: inline-block;
-    flex: 0 0 auto;
-    font-size: .9em;
-    line-height: 1;
-    color: #f5c477;
-    filter: drop-shadow(0 0 5px rgba(255, 185, 92, .35));
-    transform-origin: center;
-    animation: moonFloat 1.8s ease-in-out infinite alternate;
-}
-
-/* دو هلال کنار هر خط شعر، با حرکت نرم و نور بنفش */
-.lyric-moon:first-child {
-    animation-delay: -.9s;
-}
-
-.lyric-moon:last-child {
-    animation-delay: 0s;
-    animation-direction: alternate-reverse;
-}
-
-@keyframes moonFloat {
-    from {
-        transform: translateY(2px) rotate(-12deg) scale(.92);
-        filter: drop-shadow(0 0 3px rgba(255, 185, 92, .25));
-    }
-    to {
-        transform: translateY(-3px) rotate(12deg) scale(1.12);
-        filter: drop-shadow(0 0 9px rgba(255, 202, 124, .75));
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .lyric-moon {
-        animation: none;
-    }
-}
-
-@media (max-width: 480px) {
-    .lyrics > .lyric-line.lyric-decorated {
-        column-gap: 6px;
-        padding-inline: 0;
-    }
-    .lyric-words {
-        overflow-wrap: anywhere;
-    }
-    .lyric-moon {
-        font-size: .8em;
-    }
-}
-
-/* =========================
-   VISUALIZER
-========================= */
-
-.visualizer {
-    height: 30px;
-
-    margin-top: 10px;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    gap: 4px;
-}
-
-.bar {
-    width: 3px;
-    height: 8px;
-
-    background:
-        rgba(238,163,74,.72);
-
-    border-radius: 5px;
-}
-
-.visualizer.playing .bar {
-    animation:
-        bars .8s infinite ease-in-out;
-}
-
-.bar:nth-child(1) {
-    animation-delay: .1s;
-}
-
-.bar:nth-child(2) {
-    animation-delay: .2s;
-}
-
-.bar:nth-child(3) {
-    animation-delay: .3s;
-}
-
-.bar:nth-child(4) {
-    animation-delay: .4s;
-}
-
-.bar:nth-child(5) {
-    animation-delay: .5s;
-}
-
-.bar:nth-child(6) {
-    animation-delay: .4s;
-}
-
-.bar:nth-child(7) {
-    animation-delay: .3s;
-}
-
-.bar:nth-child(8) {
-    animation-delay: .2s;
-}
-
-.bar:nth-child(9) {
-    animation-delay: .1s;
-}
-
-@keyframes bars {
-
-    0%, 100% {
-        height: 7px;
-    }
-
-    50% {
-        height: 28px;
-    }
-
-}
-
-/* =========================
-   PROGRESS
-========================= */
-
-.progress-area {
-    margin-top: 5px;
-}
-
-.progress {
-    width: 100%;
-
-    height: 3px;
-
-    appearance: none;
-
-    background:
-        rgba(255,255,255,.08);
-
-    cursor: pointer;
-}
-
-.progress::-webkit-slider-thumb {
-    appearance: none;
-
-    width: 10px;
-    height: 10px;
-
-    border-radius: 50%;
-
-    background: #f2b65d;
-}
-
-.time {
-    display: flex;
-
-    justify-content: space-between;
-
-    margin-top: 8px;
-
-    font-size: 10px;
-
-    color:
-        rgba(238,238,254,.3);
-}
-
-/* =========================
-   CONTROLS
-========================= */
-
-.controls {
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    gap: 25px;
-
-    margin-top: 12px;
-}
-
-.control {
-    width: 40px;
-    height: 40px;
-
-    border:
-        1px solid
-        rgba(255,255,255,.08);
-
-    background:
-        rgba(255,255,255,.02);
-
-    color:
-        rgba(238,238,254,.7);
-
-    cursor: pointer;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    transition: .2s;
-}
-
-.control:hover {
-    border-color:
-        rgba(255,178,83,.5);
-
-    color: #fff;
-}
-
-.play {
-    width: 48px;
-    height: 48px;
-
-    border-color:
-        rgba(255,178,83,.4);
-
-    color: #ffd18a;
-}
-
-/* =========================
-   DOWNLOAD BUTTON
-========================= */
-.download-song {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 40px;
-    margin: 14px auto 0;
-    padding: 0 18px;
-    border: 1px solid rgba(255,178,83,.35);
-    border-radius: 3px;
-    background: rgba(255,178,83,.06);
-    color: #ffd18a;
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .2s;
-}
-.download-song:hover {
-    border-color: rgba(255,178,83,.75);
-    background: rgba(255,178,83,.12);
-    color: #fff;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer {
-    height: 45px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-top:
-        1px solid
-        rgba(255,255,255,.05);
-
-    color:
-        rgba(238,238,254,.22);
-
-    font-size: 9px;
-
-    letter-spacing: 3px;
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 750px) {
-
-    .frame {
-        width: 94%;
-        margin: 20px auto;
-    }
-
-    .content {
-        grid-template-columns: 1fr;
-    }
-
-    .left {
-        border-right: none;
-
-        border-bottom:
-            1px solid
-            rgba(255,255,255,.05);
-
-        padding: 30px;
-    }
-
-    .player {
-        padding: 25px 18px;
-    }
-
-    .moon {
-        width: 70px;
-        height: 70px;
-    }
-
-    .moon::after {
-        width: 70px;
-        height: 70px;
-
-        left: 20px;
-    }
-
-}
-
-
-/* =========================
-   AUTUMN ATMOSPHERE
-========================= */
-.sky {
-    background:
-        radial-gradient(ellipse at 18% 78%, rgba(177, 76, 20, .12), transparent 34%),
-        radial-gradient(ellipse at 82% 35%, rgba(214, 133, 39, .10), transparent 30%),
-        radial-gradient(circle at 50% 25%, rgba(130, 75, 25, .12), transparent 38%),
-        linear-gradient(180deg, #100b07 0%, #080604 100%);
-}
-.frame {
-    border-color: rgba(224, 157, 77, .22);
-    box-shadow: 0 0 65px rgba(175, 89, 25, .08), inset 0 0 50px rgba(230, 145, 55, .025);
-}
-.logo { color: #f6d7a5; }
-.now-playing { color: #e9ad5c; }
-.record::before { border-color: #d88a32; }
-.lyric-line { text-shadow: 0 0 12px rgba(255, 174, 77, .10); }
-.lyric-moon { color: #f5c477; }
-.control:hover { border-color: rgba(255, 178, 83, .45); }
-.progress::-webkit-slider-thumb { background: #f2b65d; }
-.bar { background: rgba(238, 163, 74, .72); }
-
-
-
-
-/* =========================
-   WORD-BY-WORD KARAOKE — GROUPED INTO LYRIC ROWS
-========================= */
-.lyrics-box {
-    height: 310px;
-    max-height: 42vh;
-    min-height: 190px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(242,182,93,.35) transparent;
-}
-.lyrics {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    direction: rtl;
-    padding: 30px 7px;
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#08090d;--panel:rgba(20,21,28,.76);--panel-line:rgba(255,255,255,.09);
+  --text:#f4f0e9;--muted:#85838b;--gold:#e9bd83;--gold-soft:#b98c5c;
+  --glow:rgba(226,177,119,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;scroll-behavior:smooth}
+body{
+  min-height:100vh;overflow-x:hidden;color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% 5%,rgba(113,81,62,.19),transparent 38%),
+    radial-gradient(ellipse at 85% 85%,rgba(63,57,79,.16),transparent 35%),
+    linear-gradient(145deg,#090a0f 0%,#111016 52%,#08090d 100%);
+  font-family:'Vazirmatn',Tahoma,Arial,sans-serif;
+}
+button,input{font:inherit}
+button{color:inherit}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(75px);opacity:.28}
+.ambient:before{width:38vw;height:38vw;min-width:260px;min-height:260px;top:-16vw;left:-10vw;background:#8b5f40}
+.ambient:after{width:34vw;height:34vw;min-width:240px;min-height:240px;right:-12vw;bottom:-18vw;background:#45415e}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.scene-effects{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.app{position:relative;z-index:2;width:min(1180px,94%);margin:34px auto 24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{font-family:Georgia,serif;font-size:19px;letter-spacing:4px;text-transform:uppercase;color:#f0d7b8}
+.brand span{color:var(--gold);font-size:10px;letter-spacing:3px;margin-left:10px}
+.top-status{display:flex;align-items:center;gap:9px;color:#a6a1a0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#a98c6b;box-shadow:0 0 12px #c79b6b}
+.hero{display:grid;grid-template-columns:minmax(290px,.92fr) minmax(0,1.08fr);gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(32px,6vw,76px) clamp(10px,3vw,36px) 36px}
+.art-column{display:flex;flex-direction:column;align-items:center;gap:25px}
+.album-art{
+  position:relative;width:min(100%,390px);aspect-ratio:1/1;border-radius:8px;overflow:hidden;
+  isolation:isolate;background:
+   radial-gradient(ellipse at 50% 44%,rgba(234,190,137,.42),transparent 7%),
+   radial-gradient(ellipse at 50% 48%,rgba(177,117,77,.24),transparent 31%),
+   linear-gradient(145deg,#30251f 0%,#171820 44%,#0b0c12 100%);
+  box-shadow:0 35px 90px rgba(0,0,0,.52),0 0 55px rgba(201,150,99,.09);
+  border:1px solid rgba(255,255,255,.13)
+}
+.album-art:before{content:"";position:absolute;inset:8%;border:1px solid rgba(240,211,177,.25);z-index:2}
+.album-art:after{content:"";position:absolute;width:72%;height:72%;left:14%;top:12%;border-radius:50%;border:1px solid rgba(236,199,155,.22);box-shadow:0 0 70px rgba(223,170,116,.15),inset 0 0 65px rgba(223,170,116,.08)}
+.art-orb{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;left:32.5%;top:26%;background:radial-gradient(circle at 35% 30%,#f4dfc4 0%,#c49b78 14%,#765b4c 39%,#201d25 72%);box-shadow:0 0 70px rgba(223,179,136,.34);filter:blur(.2px)}
+.art-horizon{position:absolute;left:-10%;right:-10%;bottom:21%;height:24%;background:linear-gradient(180deg,transparent,rgba(8,9,14,.92));border-top:1px solid rgba(233,195,150,.22);transform:skewY(-7deg)}
+.art-title{position:absolute;z-index:3;left:0;right:0;bottom:11%;text-align:center;font-family:Georgia,serif;font-size:clamp(22px,3vw,34px);letter-spacing:5px;color:#f2dfc8;text-shadow:0 3px 20px #000}
+.art-subtitle{position:absolute;z-index:3;left:0;right:0;bottom:7%;text-align:center;font-size:9px;letter-spacing:4px;color:rgba(242,223,200,.58)}
+.art-kicker{width:min(100%,390px);display:flex;justify-content:space-between;align-items:center;color:#8f8990;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.track-copy{width:min(100%,390px);text-align:center}
+.track-copy .eyebrow{color:var(--gold-soft);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.song-title{font-size:clamp(20px,2.4vw,27px);font-weight:500;letter-spacing:-.4px;color:#f5eee6}
+.song-caption{margin-top:7px;color:#8d8990;font-size:12px}
+.lyrics-panel{min-width:0;padding:27px 28px 22px;border:1px solid var(--panel-line);border-radius:12px;background:linear-gradient(145deg,rgba(29,29,37,.74),rgba(14,15,21,.78));backdrop-filter:blur(18px);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.panel-label{font-size:10px;letter-spacing:3px;color:#b8a18b;text-transform:uppercase}
+.panel-index{font-family:Georgia,serif;font-size:13px;color:#746e70;letter-spacing:2px}
+.lyrics-box{height:350px;max-height:46vh;min-height:230px;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(219,177,132,.35) transparent}
+.lyrics{display:flex;flex-direction:column;align-items:stretch;gap:15px;direction:rtl;padding:65px 4px}
+.karaoke-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:5px;text-align:center;line-height:2.35;width:100%;padding:8px 5px;border-radius:8px;opacity:.32;transition:opacity .35s ease,background .35s ease,transform .35s ease}
+.karaoke-row.current-line{opacity:1;background:rgba(224,183,140,.07);transform:scale(1.015)}
+.karaoke-row.completed-line{opacity:.55}
+.karaoke-word{display:inline-block;color:#d7d0ca;font-size:15px;font-weight:400;padding:1px 2px;transition:color .18s ease,text-shadow .18s ease,transform .18s ease}
+.karaoke-word.active{color:#f3c995;font-weight:700;text-shadow:0 0 10px rgba(233,189,131,.58),0 0 25px rgba(233,189,131,.2);transform:translateY(-1px) scale(1.06)}
+.karaoke-word.past{color:#c3a17e}
+.lyrics-hint{text-align:center;color:#6e6971;font-size:10px;letter-spacing:1px;padding-top:13px}
+.player-dock{width:min(920px,100%);margin:0 auto 20px;padding:20px 26px 18px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(17,18,24,.82);backdrop-filter:blur(20px);box-shadow:0 18px 55px rgba(0,0,0,.27)}
+.dock-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}
+.dock-track{display:flex;align-items:center;gap:12px;min-width:0}
+.mini-art{width:34px;height:34px;flex:0 0 auto;border-radius:5px;background:radial-gradient(circle at 50% 35%,#d4ad83,#584336 38%,#171820 72%);box-shadow:0 0 18px rgba(217,168,119,.13)}
+.dock-track-name{font-size:12px;color:#e8dfd5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-track-sub{font-size:10px;color:#77737a;margin-top:2px}
+.now-playing{font-size:9px;letter-spacing:2px;color:#b89978;white-space:nowrap}
+.visualizer{height:22px;display:flex;align-items:center;gap:3px;margin-right:auto}
+.bar{width:3px;height:5px;border-radius:5px;background:rgba(218,178,137,.72)}
+.visualizer.playing .bar{animation:bars .8s infinite ease-in-out}
+.bar:nth-child(2n){animation-delay:.15s}.bar:nth-child(3n){animation-delay:.3s}.bar:nth-child(4n){animation-delay:.45s}
+@keyframes bars{0%,100%{height:5px}50%{height:20px}}
+.progress-area{display:flex;align-items:center;gap:12px}
+.time{font-family:Arial,sans-serif;font-size:10px;color:#77737a;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{width:100%;height:3px;appearance:none;border-radius:5px;background:linear-gradient(90deg,rgba(224,184,143,.75),rgba(255,255,255,.12));cursor:pointer;direction:ltr}
+.progress::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#f0c99e;box-shadow:0 0 12px rgba(240,201,158,.5)}
+.progress::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#f0c99e}
+.controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:17px}
+.control{width:38px;height:38px;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:rgba(255,255,255,.025);color:#c5bdb5;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.control:hover{border-color:rgba(231,190,146,.55);color:#fff;transform:translateY(-1px)}
+.control.play{width:48px;height:48px;border-color:rgba(232,190,145,.55);background:linear-gradient(145deg,#d9b18a,#a77b55);color:#17131a;font-size:17px;box-shadow:0 0 24px rgba(213,165,118,.19)}
+.control.play:hover{box-shadow:0 0 32px rgba(213,165,118,.35)}
+.download-song{display:inline-flex;align-items:center;gap:7px;color:#a9947d;text-decoration:none;font-size:9px;letter-spacing:2px;transition:.2s}
+.download-song:hover{color:#f0c99e}
+.footer{text-align:center;padding:12px 0 5px;color:#514e55;font-family:Georgia,serif;font-size:9px;letter-spacing:4px}
+.footer span{color:#9e8064}
+.record{display:none}
+
+/* Cinematic timeline effects */
+.scene-effects .heart-scene{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:clamp(64px,12vw,130px);opacity:0;filter:drop-shadow(0 0 22px rgba(255,76,105,.7));}
+.scene-effects.heart-active .heart-scene{animation:heartReveal 3.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heartReveal{0%{opacity:0;transform:translate(-50%,-40%) scale(.25)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(.96)}42%{transform:translate(-50%,-50%) scale(1.06)}58%{opacity:1;transform:translate(-50%,-50%) scale(1)}78%{opacity:.9;transform:translate(-50%,-56%) scale(1.12);filter:drop-shadow(0 0 35px rgba(255,76,105,.95))}100%{opacity:0;transform:translate(-50%,-68%) scale(.65);filter:blur(7px)}}
+.heart-crack{position:absolute;left:50%;top:50%;width:2px;height:0;background:#fff;transform:translate(-50%,-50%) rotate(18deg);box-shadow:0 0 8px white}
+.scene-effects.heart-active .heart-crack{animation:crack .65s 2.25s ease-out forwards}
+@keyframes crack{0%{height:0;opacity:0}30%{height:75px;opacity:1}100%{height:115px;opacity:0}}
+.scene-effects.light-active:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 48%,rgba(237,193,145,.22),transparent 42%);animation:lightWash 5s ease-in-out both}
+@keyframes lightWash{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.fog-layer{position:absolute;inset:-20%;opacity:0;filter:blur(24px);background:radial-gradient(ellipse at 20% 65%,rgba(190,190,205,.16),transparent 34%),radial-gradient(ellipse at 75% 38%,rgba(160,150,174,.13),transparent 37%)}
+.scene-effects.fog-active .fog-layer{animation:fogDrift 7s ease-in-out both}
+@keyframes fogDrift{0%{opacity:0;transform:translateX(-7%)}20%{opacity:.9}100%{opacity:0;transform:translateX(8%)}}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#f2d4b0;box-shadow:0 0 12px 2px rgba(244,204,161,.65);animation:floatParticle var(--life,4s) ease-out forwards;opacity:0}
+@keyframes floatParticle{0%{opacity:0;transform:translate3d(0,20px,0) scale(.4)}15%{opacity:.9}100%{opacity:0;transform:translate3d(var(--dx),-110px,0) scale(0)}}
+@media(max-width:800px){
+ .app{width:min(680px,94%);margin:18px auto}
+ .hero{grid-template-columns:1fr;gap:28px;padding:30px 4px 24px}
+ .album-art{width:min(74vw,310px)}
+ .art-column{gap:15px}
+ .track-copy{margin-top:0}
+ .lyrics-panel{padding:20px 16px 16px}
+ .lyrics-box{height:290px;max-height:42vh}
+ .player-dock{padding:17px 15px}
+}
+@media(max-width:440px){
+ .topbar{padding-bottom:17px}.brand{font-size:16px;letter-spacing:3px}.brand span{font-size:8px}
+ .hero{padding-top:23px}
+ .album-art{width:min(68vw,260px)}
+ .lyrics-panel{border-radius:9px}
+ .lyrics-box{height:260px;min-height:210px}
+ .karaoke-word{font-size:14px}
+ .dock-top{margin-bottom:12px}.controls{gap:18px}
+ .download-song{font-size:8px;letter-spacing:1px}
+ .now-playing{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-.karaoke-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 5px;
-    direction: rtl;
-    text-align: center;
-    line-height: 2.2;
-    width: 100%;
-    padding: 5px 4px;
-    border-radius: 9px;
-    opacity: .52;
-    transition: opacity .25s ease, background .25s ease;
-}
-.karaoke-row.current-line { opacity: 1; background: rgba(255,184,91,.055); }
-.karaoke-row.completed-line { opacity: .72; }
-.karaoke-word {
-    display: inline-block;
-    color: rgba(225,222,255,.66);
-    font-size: 15px;
-    font-weight: 400;
-    padding: 1px 2px;
-    border-radius: 5px;
-    transition: color .16s ease, text-shadow .16s ease, transform .16s ease;
-}
-.karaoke-word.active {
-    color: #ffd18a;
-    font-weight: 800;
-    text-shadow: 0 0 7px rgba(255,184,91,.8), 0 0 17px rgba(255,153,48,.38);
-    transform: scale(1.08);
-}
-.karaoke-word.past { color: rgba(242,182,93,.9); }
-@media (max-width: 480px) {
-    .lyrics-box { height: 280px; max-height: 40vh; }
-    .karaoke-word { font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .karaoke-row, .karaoke-word { transition: none !important; }
-    .lyrics-box { scroll-behavior: auto; }
-}
-
 </style>
 </head>
-
 <body>
+<div class="ambient"></div><div class="grain"></div>
+<div class="scene-effects" id="sceneEffects" aria-hidden="true">
+  <div class="fog-layer"></div><div class="heart-scene">❤</div><div class="heart-crack"></div>
+</div>
 
-<div class="sky">
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span>✦</span> mahdi's night</div>
+    <div class="top-status"><span class="status-dot"></span><span id="statusText">A QUIET LISTENING SPACE</span></div>
+  </header>
 
-    <div class="star" style="top:8%;left:12%;"></div>
-    <div class="star" style="top:15%;left:25%;"></div>
-    <div class="star" style="top:12%;left:42%;"></div>
-    <div class="star" style="top:25%;left:55%;"></div>
-    <div class="star" style="top:18%;left:72%;"></div>
-    <div class="star" style="top:32%;left:82%;"></div>
-    <div class="star" style="top:40%;left:15%;"></div>
-    <div class="star" style="top:50%;left:35%;"></div>
-    <div class="star" style="top:45%;left:65%;"></div>
-    <div class="star" style="top:60%;left:78%;"></div>
-    <div class="star" style="top:70%;left:20%;"></div>
-    <div class="star" style="top:75%;left:50%;"></div>
+  <main class="hero">
+    <section class="art-column">
+      <div class="album-art" aria-label="طرح هنری کاور آهنگ">
+        <div class="art-orb"></div><div class="art-horizon"></div>
+        <div class="art-title">AFTER DARK</div><div class="art-subtitle">A MOMENT IN MUSIC</div>
+      </div>
+      <div class="art-kicker"><span>MAHDI'S COLLECTION</span><span>NO. 001</span></div>
+      <div class="track-copy">
+        <div class="eyebrow">NOW LISTENING</div>
+        <h1 class="song-title">تو به من نشون دادی</h1>
+        <p class="song-caption">برای لحظه‌هایی که موسیقی حرف می‌زند</p>
+      </div>
+    </section>
 
-    <div class="moon"></div>
+    <section class="lyrics-panel">
+      <div class="panel-head"><span class="panel-label">LYRICS IN MOTION</span><span class="panel-index">01 / 01</span></div>
+      <div class="lyrics-box"><div class="lyrics" id="lyrics" aria-label="متن آهنگ"></div></div>
+      <div class="lyrics-hint">متن آهنگ هم‌زمان با پخش حرکت می‌کند</div>
+    </section>
+  </main>
 
-    <div class="shooting-star one"></div>
-    <div class="shooting-star two"></div>
-
-    <div class="city">
-
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-        <div class="building"></div>
-
+  <section class="player-dock" aria-label="پخش‌کننده موسیقی">
+    <div class="dock-top">
+      <div class="dock-track"><div class="mini-art"></div><div><div class="dock-track-name">تو به من نشون دادی</div><div class="dock-track-sub">Mahdi's Night · Audio experience</div></div></div>
+      <div class="visualizer" id="visualizer">
+        <i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i>
+      </div>
+      <a class="download-song" href="./song.mp3" download="Mahdis-Night-song.mp3" aria-label="دانلود آهنگ">↓ DOWNLOAD</a>
     </div>
-
+    <div class="progress-area">
+      <span class="time" id="currentTime">0:00</span>
+      <input type="range" class="progress" id="progress" min="0" max="100" value="0" aria-label="موقعیت آهنگ">
+      <span class="time" id="duration">0:00</span>
+    </div>
+    <div class="controls">
+      <button class="control" id="back" aria-label="۱۵ ثانیه عقب">−15</button>
+      <button class="control play" id="play" aria-label="پخش آهنگ">▶</button>
+      <button class="control" id="forward" aria-label="۱۵ ثانیه جلو">+15</button>
+    </div>
+  </section>
+  <footer class="footer">MADE FOR THE <span>QUIET HOURS</span></footer>
 </div>
 
-
-<div class="frame">
-
-    <header class="header">
-
-        <div class="logo">
-            mahdi's night
-        </div>
-
-        <div class="status">
-            listening
-        </div>
-
-    </header>
-
-
-    <main class="content">
-
-
-        <section class="left">
-
-            <div>
-
-                <div class="small-title">
-                    personal space
-                </div>
-
-                <div class="big-title">
-                    Song<br>
-                    Night.
-                </div>
-
-                <div class="subtitle">
-                    A little piece of music<br>
-                    for the quiet hours.
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section class="player">
-
-
-            <div class="track-info">
-
-                <div class="track-number">
-                    01
-                </div>
-
-                <div class="now-playing">
-                    NOW PLAYING
-                </div>
-
-            </div>
-
-
-            <div class="record-wrap">
-
-                <div
-                    class="record"
-                    id="record">
-                </div>
-
-            </div>
-
-
-            <div class="song-title">
-                تو به من نشون دادی
-            </div>
-
-
-            <!-- =========================================
-                 متن آهنگ را فقط داخل این قسمت قرار بده
-                 ========================================= -->
-
-            <div class="lyrics-box">
-
-                <div class="lyrics" id="lyrics" aria-label="متن آهنگ"></div>
-
-            </div>
-
-
-            <div
-                class="visualizer"
-                id="visualizer">
-
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-
-            </div>
-
-
-            <div class="progress-area">
-
-                <input
-                    type="range"
-                    class="progress"
-                    id="progress"
-                    min="0"
-                    max="100"
-                    value="0"
-                >
-
-                <div class="time">
-
-                    <span id="currentTime">
-                        0:00
-                    </span>
-
-                    <span id="duration">
-                        0:00
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="controls">
-
-                <button
-                    class="control"
-                    id="back">
-                    −15
-                </button>
-
-                <button
-                    class="control play"
-                    id="play">
-                    ▶
-                </button>
-
-                <button
-                    class="control"
-                    id="forward">
-                    +15
-                </button>
-
-            </div>
-
-            <a class="download-song" href="./song.mp3" download="Mahdis-Night-song.mp3" aria-label="دانلود آهنگ">
-                ↓ &nbsp; DOWNLOAD SONG
-            </a>
-
-
-        </section>
-
-    </main>
-
-
-    <footer class="footer">
-        MAHDI'S NIGHT
-    </footer>
-
-</div>
-
-
-<!-- =========================================
-     فایل آهنگ
-     باید کنار index.html باشد
-     ========================================= -->
-
-<audio
-    id="audio"
-    src="./song.mp3">
-</audio>
-
+<audio id="audio" src="./song.mp3" preload="metadata"></audio>
 
 <script>
+const audio=document.getElementById("audio");
+const playBtn=document.getElementById("play");
+const progress=document.getElementById("progress");
+const currentTimeEl=document.getElementById("currentTime");
+const durationEl=document.getElementById("duration");
+const visualizer=document.getElementById("visualizer");
+const back=document.getElementById("back");
+const forward=document.getElementById("forward");
+const lyricsElement=document.getElementById("lyrics");
+const effectsLayer=document.getElementById("sceneEffects");
+const statusText=document.getElementById("statusText");
 
-const audio =
-    document.getElementById("audio");
-
-const playBtn =
-    document.getElementById("play");
-
-const record =
-    document.getElementById("record");
-
-const visualizer =
-    document.getElementById("visualizer");
-
-const progress =
-    document.getElementById("progress");
-
-const currentTime =
-    document.getElementById("currentTime");
-
-const duration =
-    document.getElementById("duration");
-
-const back =
-    document.getElementById("back");
-
-const forward =
-    document.getElementById("forward");
-
-
-function formatTime(seconds) {
-
-    if (!isFinite(seconds)) {
-        return "0:00";
-    }
-
-    const minutes =
-        Math.floor(seconds / 60);
-
-    const secs =
-        Math.floor(seconds % 60)
-        .toString()
-        .padStart(2, "0");
-
-    return `${minutes}:${secs}`;
-
+function formatTime(seconds){
+  if(!Number.isFinite(seconds))return "0:00";
+  const minutes=Math.floor(seconds/60);
+  const secs=Math.floor(seconds%60).toString().padStart(2,"0");
+  return `${minutes}:${secs}`;
 }
-
-
-audio.addEventListener(
-    "loadedmetadata",
-    () => {
-
-        duration.textContent =
-            formatTime(audio.duration);
-        progress.value = 0;
-
-    }
-);
-
-
-audio.addEventListener(
-    "timeupdate",
-    () => {
-
-        currentTime.textContent =
-            formatTime(audio.currentTime);
-
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            progress.value = (audio.currentTime / audio.duration) * 100;
-        }
-
-    }
-);
-
-
-playBtn.addEventListener("click", async () => {
-    if (audio.paused) {
-        try {
-            await audio.play();
-        } catch (error) {
-            // Keep the interface paused if the file is missing or playback is blocked.
-            syncPlayerState();
-            console.error("پخش آهنگ انجام نشد:", error);
-        }
-    } else {
-        audio.pause();
-    }
-});
-
-function syncPlayerState() {
-    const isPlaying = !audio.paused && !audio.ended;
-    playBtn.textContent = isPlaying ? "Ⅱ" : "▶";
-    playBtn.setAttribute("aria-label", isPlaying ? "توقف موقت آهنگ" : "پخش آهنگ");
-    record.classList.toggle("playing", isPlaying);
-    visualizer.classList.toggle("playing", isPlaying);
+function syncPlayerState(){
+  const playing=!audio.paused&&!audio.ended;
+  playBtn.textContent=playing?"Ⅱ":"▶";
+  playBtn.setAttribute("aria-label",playing?"توقف موقت آهنگ":"پخش آهنگ");
+  visualizer.classList.toggle("playing",playing);
+  statusText.textContent=playing?"NOW PLAYING":"A QUIET LISTENING SPACE";
 }
-
-audio.addEventListener("play", syncPlayerState);
-audio.addEventListener("pause", syncPlayerState);
-audio.addEventListener("ended", syncPlayerState);
-
-
-progress.addEventListener(
-    "input",
-    () => {
-
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = (Number(progress.value) / 100) * audio.duration;
-        }
-
-    }
-);
-
-
-back.addEventListener(
-    "click",
-    () => {
-
-        audio.currentTime =
-            Math.max(
-                0,
-                audio.currentTime - 15
-            );
-
-    }
-);
-
-
-forward.addEventListener(
-    "click",
-    () => {
-
-        audio.currentTime =
-            Math.min(
-                audio.duration || 0,
-                audio.currentTime + 15
-            );
-
-    }
-);
-
-
-audio.addEventListener("ended", () => {
-    updateKaraoke(0);
-    progress.value = 0;
-    currentTime.textContent = "0:00";
-    syncPlayerState();
+audio.addEventListener("loadedmetadata",()=>{
+  durationEl.textContent=formatTime(audio.duration);
+  progress.value=0;
 });
+audio.addEventListener("timeupdate",()=>{
+  currentTimeEl.textContent=formatTime(audio.currentTime);
+  if(Number.isFinite(audio.duration)&&audio.duration>0)progress.value=(audio.currentTime/audio.duration)*100;
+  updateKaraoke(audio.currentTime);
+  updateCinematicEffects(audio.currentTime);
+});
+audio.addEventListener("play",syncPlayerState);
+audio.addEventListener("pause",syncPlayerState);
+audio.addEventListener("ended",()=>{
+  updateKaraoke(0);updateCinematicEffects(0);
+  progress.value=0;currentTimeEl.textContent="0:00";syncPlayerState();
+});
+playBtn.addEventListener("click",async()=>{
+  if(audio.paused){try{await audio.play()}catch(error){syncPlayerState();console.error("پخش آهنگ انجام نشد:",error)}}
+  else audio.pause();
+});
+progress.addEventListener("input",()=>{
+  if(Number.isFinite(audio.duration)&&audio.duration>0){
+    audio.currentTime=(Number(progress.value)/100)*audio.duration;
+    updateKaraoke(audio.currentTime);updateCinematicEffects(audio.currentTime);
+  }
+});
+back.addEventListener("click",()=>{audio.currentTime=Math.max(0,audio.currentTime-15);updateKaraoke(audio.currentTime);updateCinematicEffects(audio.currentTime)});
+forward.addEventListener("click",()=>{audio.currentTime=Math.min(audio.duration||0,audio.currentTime+15);updateKaraoke(audio.currentTime);updateCinematicEffects(audio.currentTime)});
 
-
-/* =========================
-   CURSOR GLOW
-========================= */
-
-const cursorGlow =
-    document.createElement("div");
-
-cursorGlow.style.position = "fixed";
-
-cursorGlow.style.width = "250px";
-cursorGlow.style.height = "250px";
-
-cursorGlow.style.borderRadius = "50%";
-
-cursorGlow.style.pointerEvents = "none";
-
-cursorGlow.style.transform =
-    "translate(-50%, -50%)";
-
-cursorGlow.style.background =
-    "radial-gradient(circle, rgba(235,145,50,.09), transparent 70%)";
-
-cursorGlow.style.zIndex = "2";
-
-document.body.appendChild(cursorGlow);
-
-
-document.addEventListener(
-    "mousemove",
-    (e) => {
-
-        cursorGlow.style.left =
-            e.clientX + "px";
-
-        cursorGlow.style.top =
-            e.clientY + "px";
-
-    }
-);
-
-
-
-// Word timestamps displayed as separate, right-to-left lyric rows.
-const karaokeCues = [
-    [26.23, "زندگی یعنی امیدو تو به من نشون دادی"],
-    [32.52, "میرسه صبح سپیدو تو به من نشون دادی"],
-    [38.97, "دست به دست از ابتدا رو پا به پا تو جاده هارو معنی"],
-    [46.98, "واژه مارو با توام تا انتها رو تو به من نشون دادی"],
-    [56.86, "زندگی یعنی امیدو تو به من نشون دادی"],
-    [63.57, "میرسه صبح سپیدو تو به من نشون دادی"],
-    [69.71, "تو به من نشون دادی چطور سر پا بمونم"],
-    [76.07, "اگرم خوردم زمین پاشم چه آسون میتونم"],
-    [82.98, "تو به من نشون دادی چجوری از عشق بخونم"],
-    [89.66, "احتمالا میدونستی راهشو نمیدونم"],
-    [98.82, "تو به من نشون دادی دوست دارم چه رنگیه"],
-    [102.28, "جمله عاشقتم چه جمله قشنگیه"],
-    [108.50, "تو به من نشون دادی عهد همیشگی چیه"],
-    [115.45, "عاشق بی قید و شرط قهرمان اصلی کیه"],
-    [121.81, "زندگی یعنی امیدو تو به من نشون دادی"],
-    [128.24, "میرسه صبح سپیدو تو به من نشون دادی"]
+/* متن و تایم‌استمپ‌های فعلی آهنگ حفظ شده‌اند. */
+const karaokeCues=[
+ [26.23,"زندگی یعنی امیدو تو به من نشون دادی"],
+ [32.52,"میرسه صبح سپیدو تو به من نشون دادی"],
+ [38.97,"دست به دست از ابتدا رو پا به پا تو جاده هارو معنی"],
+ [46.98,"واژه مارو با توام تا انتها رو تو به من نشون دادی"],
+ [56.86,"زندگی یعنی امیدو تو به من نشون دادی"],
+ [63.57,"میرسه صبح سپیدو تو به من نشون دادی"],
+ [69.71,"تو به من نشون دادی چطور سر پا بمونم"],
+ [76.07,"اگرم خوردم زمین پاشم چه آسون میتونم"],
+ [82.98,"تو به من نشون دادی چجوری از عشق بخونم"],
+ [89.66,"احتمالا میدونستی راهشو نمیدونم"],
+ [98.82,"تو به من نشون دادی دوست دارم چه رنگیه"],
+ [102.28,"جمله عاشقتم چه جمله قشنگیه"],
+ [108.50,"تو به من نشون دادی عهد همیشگی چیه"],
+ [115.45,"عاشق بی قید و شرط قهرمان اصلی کیه"],
+ [121.81,"زندگی یعنی امیدو تو به من نشون دادی"],
+ [128.24,"میرسه صبح سپیدو تو به من نشون دادی"]
 ];
-
-const lyricRows = [
-{ start: 26.23, text: 'زندگی یعنی امیدو تو به من نشون دادی' },
-{ start: 32.52, text: 'میرسه صبح سپیدو تو به من نشون دادی' },
-{ start: 38.97, text: 'دست به دست از ابتدا رو پا به پا تو جاده هارو معنی' },
-{ start: 46.98, text: 'واژه مارو با توام تا انتها رو تو به من نشون دادی' },
-{ start: 56.86, text: 'زندگی یعنی امیدو تو به من نشون دادی' },
-{ start: 63.57, text: 'میرسه صبح سپیدو تو به من نشون دادی' },
-{ start: 69.71, text: 'تو به من نشون دادی چطور سر پا بمونم' },
-{ start: 76.07, text: 'اگرم خوردم زمین پاشم چه آسون میتونم' },
-{ start: 82.98, text: 'تو به من نشون دادی چجوری از عشق بخونم' },
-{ start: 89.66, text: 'احتمالا میدونستی راهشو نمیدونم' },
-{ start: 98.82, text: 'تو به من نشون دادی دوست دارم چه رنگیه' },
-{ start: 102.28, text: 'جمله عاشقتم چه جمله قشنگیه' },
-{ start: 108.50, text: 'تو به من نشون دادی عهد همیشگی چیه' },
-{ start: 115.45, text: 'عاشق بی قید و شرط قهرمان اصلی کیه' },
-{ start: 121.81, text: 'زندگی یعنی امیدو تو به من نشون دادی' },
-{ start: 128.24, text: 'میرسه صبح سپیدو تو به من نشون دادی' }
-];
-
-const lyricsElement = document.getElementById("lyrics");
-const karaokeWords = [];
-const karaokeLineElements = [];
-
-lyricRows.forEach((line, lineIndex) => {
-    const row = document.createElement("div");
-    row.className = "karaoke-row";
-
-    karaokeCues.forEach(([start, text], cueIndex) => {
-        const nextLineStart = lyricRows[lineIndex + 1]?.start ?? Infinity;
-        if (start < line.start || start >= nextLineStart) return;
-
-        const word = document.createElement("span");
-        word.className = "karaoke-word";
-        word.textContent = text;
-        row.appendChild(word);
-
-        karaokeWords.push({
-            start,
-            end: karaokeCues[cueIndex + 1]?.[0] ?? Infinity,
-            element: word,
-            lineIndex
-        });
+const lyricRows=karaokeCues.map(([start,text])=>({start,text}));
+const karaokeWords=[];
+const karaokeLineElements=[];
+lyricRows.forEach((line,lineIndex)=>{
+  const row=document.createElement("div");row.className="karaoke-row";
+  const word=document.createElement("span");word.className="karaoke-word";word.textContent=line.text;row.appendChild(word);
+  karaokeWords.push({start:line.start,end:lyricRows[lineIndex+1]?.start??Infinity,element:word,lineIndex});
+  karaokeLineElements.push(row);lyricsElement.appendChild(row);
+});
+let activeCueIndex=-1,activeLineIndex=-1;
+function updateKaraoke(time){
+  let low=0,high=karaokeWords.length-1,found=-1;
+  while(low<=high){
+    const mid=(low+high)>>1,cue=karaokeWords[mid];
+    if(time<cue.start)high=mid-1;
+    else if(time>=cue.end)low=mid+1;
+    else{found=mid;break}
+  }
+  if(found!==activeCueIndex){
+    activeCueIndex=found;
+    karaokeWords.forEach((cue,index)=>{
+      cue.element.classList.toggle("active",index===found);
+      cue.element.classList.toggle("past",found>=0&&index<found);
     });
-
-    karaokeLineElements.push(row);
-    lyricsElement.appendChild(row);
-});
-
-let activeCueIndex = -1;
-let activeLineIndex = -1;
-
-function updateKaraoke(time) {
-    let low = 0;
-    let high = karaokeWords.length - 1;
-    let found = -1;
-
-    while (low <= high) {
-        const mid = (low + high) >> 1;
-        const cue = karaokeWords[mid];
-        if (time < cue.start) high = mid - 1;
-        else if (time >= cue.end) low = mid + 1;
-        else { found = mid; break; }
+  }
+  const nextLine=found>=0?karaokeWords[found].lineIndex:-1;
+  if(nextLine!==activeLineIndex){
+    activeLineIndex=nextLine;
+    karaokeLineElements.forEach((row,index)=>{
+      row.classList.toggle("current-line",index===nextLine);
+      row.classList.toggle("completed-line",nextLine>=0&&index<nextLine);
+    });
+    if(nextLine>=0){
+      const row=karaokeLineElements[nextLine],box=document.querySelector(".lyrics-box");
+      const rowRect=row.getBoundingClientRect(),boxRect=box.getBoundingClientRect();
+      if(rowRect.top<boxRect.top+35||rowRect.bottom>boxRect.bottom-35)row.scrollIntoView({behavior:"smooth",block:"center"});
     }
-
-    if (found !== activeCueIndex) {
-        activeCueIndex = found;
-        karaokeWords.forEach((cue, index) => {
-            cue.element.classList.toggle("active", index === found);
-            cue.element.classList.toggle("past", found >= 0 && index < found);
-        });
-    }
-
-    const nextLineIndex = found >= 0 ? karaokeWords[found].lineIndex : -1;
-    if (nextLineIndex !== activeLineIndex) {
-        activeLineIndex = nextLineIndex;
-        karaokeLineElements.forEach((row, index) => {
-            row.classList.toggle("current-line", index === nextLineIndex);
-            row.classList.toggle("completed-line", nextLineIndex >= 0 && index < nextLineIndex);
-        });
-
-        if (nextLineIndex >= 0) {
-            const activeRow = karaokeLineElements[nextLineIndex];
-            const box = document.querySelector(".lyrics-box");
-            const rowRect = activeRow.getBoundingClientRect();
-            const boxRect = box.getBoundingClientRect();
-            if (rowRect.top < boxRect.top || rowRect.bottom > boxRect.bottom) {
-                activeRow.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
-        }
-    }
+  }
 }
 
-audio.addEventListener("timeupdate", () => updateKaraoke(audio.currentTime));
-audio.addEventListener("seeked", () => updateKaraoke(audio.currentTime));
-
-
+/*
+  رویدادهای سینمایی بر اساس محتوای شعر تنظیم شده‌اند.
+  برای آهنگ بعدی، فقط زمان شروع و مدت هر افکت را تغییر بده.
+*/
+const cinematicEvents=[
+  {time:26.23,duration:5.5,type:"particles"},
+  {time:69.71,duration:5.0,type:"light"},
+  {time:82.98,duration:4.2,type:"heart"},
+  {time:89.66,duration:6.5,type:"fog"},
+  {time:98.82,duration:5.0,type:"heart"},
+  {time:121.81,duration:5.5,type:"light"}
+];
+const eventStates=new Map();
+function makeParticles(count=24){
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span");p.className="particle";
+    p.style.left=(8+Math.random()*84)+"%";
+    p.style.top=(35+Math.random()*55)+"%";
+    p.style.setProperty("--dx",((Math.random()-.5)*180)+"px");
+    p.style.setProperty("--life",(2.8+Math.random()*2.2)+"s");
+    effectsLayer.appendChild(p);
+    p.addEventListener("animationend",()=>p.remove(),{once:true});
+  }
+}
+function activateEffect(event,index){
+  if(event.type==="heart"){
+    effectsLayer.classList.remove("heart-active");
+    void effectsLayer.offsetWidth;
+    effectsLayer.classList.add("heart-active");
+  }else if(event.type==="light"){
+    effectsLayer.classList.remove("light-active");
+    void effectsLayer.offsetWidth;
+    effectsLayer.classList.add("light-active");
+  }else if(event.type==="fog"){
+    effectsLayer.classList.remove("fog-active");
+    void effectsLayer.offsetWidth;
+    effectsLayer.classList.add("fog-active");
+  }else if(event.type==="particles"){
+    makeParticles(30);
+  }
+  eventStates.set(index,true);
+}
+function updateCinematicEffects(time){
+  cinematicEvents.forEach((event,index)=>{
+    const active=time>=event.time&&time<event.time+event.duration;
+    const wasActive=eventStates.get(index)===true;
+    if(active&&!wasActive)activateEffect(event,index);
+    if(!active&&wasActive){
+      eventStates.set(index,false);
+      if(event.type==="heart")effectsLayer.classList.remove("heart-active");
+      if(event.type==="light")effectsLayer.classList.remove("light-active");
+      if(event.type==="fog")effectsLayer.classList.remove("fog-active");
+    }
+  });
+}
+syncPlayerState();
 </script>
-
 </body>
 </html>
