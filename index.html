@@ -382,6 +382,84 @@ body {
 }
 
 /* =========================
+   LEFT-SIDE VIDEO
+========================= */
+.video-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(224, 157, 77, .28);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .45);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .28),
+                0 0 25px rgba(214, 115, 35, .08);
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #050403;
+}
+
+.video-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: rgba(0, 0, 0, .22);
+    color: #ffe0ad;
+    cursor: pointer;
+    transition: background .2s ease, opacity .2s ease;
+}
+
+.video-play-overlay:hover {
+    background: rgba(0, 0, 0, .38);
+}
+
+.video-play-overlay span {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    padding-left: 4px;
+    border: 1px solid rgba(255, 209, 138, .7);
+    border-radius: 50%;
+    background: rgba(20, 12, 5, .72);
+    box-shadow: 0 0 25px rgba(255, 178, 83, .22);
+    font-size: 23px;
+}
+
+.video-play-overlay.is-hidden {
+    display: none;
+}
+
+.video-caption {
+    padding: 9px 12px;
+    color: rgba(238, 222, 198, .48);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+@media (max-width: 750px) {
+    .video-card {
+        max-width: 100%;
+        margin-top: 22px;
+    }
+
+    .video-card video {
+        max-height: 230px;
+    }
+}
+
+/* =========================
    PLAYER
 ========================= */
 
@@ -1089,6 +1167,23 @@ body {
                     for the quiet hours.
                 </div>
 
+                <div class="video-card">
+                    <video id="sideVideo" preload="metadata" playsinline controls>
+                        <source src="./my-video.mp4" type="video/mp4">
+                        مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+                    </video>
+
+                    <button
+                        class="video-play-overlay"
+                        id="videoPlayOverlay"
+                        type="button"
+                        aria-label="پخش ویدئو">
+                        <span aria-hidden="true">▶</span>
+                    </button>
+
+                    <div class="video-caption">A MOMENT TO REMEMBER</div>
+                </div>
+
             </div>
 
         </section>
@@ -1254,6 +1349,26 @@ const back =
 
 const forward =
     document.getElementById("forward");
+
+// Side video: it starts only after the visitor presses the play button.
+const sideVideo = document.getElementById("sideVideo");
+const videoPlayOverlay = document.getElementById("videoPlayOverlay");
+
+videoPlayOverlay.addEventListener("click", async () => {
+    try {
+        await sideVideo.play();
+    } catch (error) {
+        console.error("پخش ویدئو انجام نشد:", error);
+    }
+});
+
+sideVideo.addEventListener("play", () => {
+    videoPlayOverlay.classList.add("is-hidden");
+});
+
+sideVideo.addEventListener("ended", () => {
+    videoPlayOverlay.classList.remove("is-hidden");
+});
 
 
 function formatTime(seconds) {
