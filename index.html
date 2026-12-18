@@ -450,21 +450,24 @@ body {
 
 @media (max-width: 750px) {
     .video-card {
+        width: 100%;
         max-width: 100%;
-        margin-top: 22px;
-    }
-
-    .video-card {
-        max-width: 260px;
-        margin-left: auto;
-        margin-right: auto;
+        margin: 26px auto 8px;
     }
 
     .video-card video {
-        max-height: 420px;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9 / 16;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .video-caption {
+        padding: 11px 8px;
     }
 }
-
 /* =========================
    PLAYER
 ========================= */
