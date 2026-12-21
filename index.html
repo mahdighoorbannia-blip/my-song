@@ -1032,67 +1032,70 @@ body {
 
 
 
+
 /* =========================
-   WORD-BY-WORD KARAOKE — GROUPED INTO LYRIC ROWS
+   CANDLELIT LYRIC HALO
 ========================= */
 .lyrics-box {
-    height: 310px;
-    max-height: 42vh;
-    min-height: 190px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(242,182,93,.35) transparent;
+    position: relative; display: grid; place-items: center;
+    height: 230px; min-height: 190px; max-height: 34vh;
+    margin: 12px 0 8px; padding: 20px 12px; overflow: hidden;
+    direction: rtl; border: 1px solid rgba(255,190,112,.10);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 55%, rgba(255,167,75,.12), transparent 58%),
+                linear-gradient(180deg, rgba(29,16,8,.44), rgba(9,6,4,.72));
+    box-shadow: inset 0 0 55px rgba(255,151,57,.055), 0 0 30px rgba(255,147,54,.035);
 }
-.lyrics {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    direction: rtl;
-    padding: 30px 7px;
+.lyrics-box::before {
+    content: ""; position: absolute; width: min(78%,430px); aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,177,91,.18), rgba(255,151,61,.055) 42%, transparent 70%);
+    filter: blur(12px); opacity: 0; transform: scale(.75);
+    transition: opacity 1s ease, transform 1.4s ease; pointer-events: none;
 }
+body.lyrics-started .lyrics-box::before { opacity: 1; transform: scale(1); }
+.lyrics { position: relative; z-index: 1; display: grid; place-items: center;
+    width: 100%; height: 100%; padding: 12px; direction: rtl; }
 .karaoke-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 5px;
-    direction: rtl;
-    text-align: center;
-    line-height: 2.2;
-    width: 100%;
-    padding: 5px 4px;
-    border-radius: 9px;
-    opacity: .52;
-    transition: opacity .25s ease, background .25s ease;
+    position: absolute; width: 100%; padding: 12px 8px;
+    color: rgba(255,235,207,.98);
+    font-size: clamp(22px,3.1vw,34px); font-weight: 600;
+    line-height: 1.9; text-align: center; text-wrap: balance;
+    opacity: 0; filter: blur(8px); transform: translateY(14px) scale(.97);
+    text-shadow: 0 0 12px rgba(255,180,101,.42), 0 0 32px rgba(255,148,61,.22);
+    transition: opacity .85s ease, filter .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    pointer-events: none;
 }
-.karaoke-row.current-line { opacity: 1; background: rgba(255,184,91,.055); }
-.karaoke-row.completed-line { opacity: .72; }
-.karaoke-word {
-    display: inline-block;
-    color: rgba(225,222,255,.66);
-    font-size: 15px;
-    font-weight: 400;
-    padding: 1px 2px;
-    border-radius: 5px;
-    transition: color .16s ease, text-shadow .16s ease, transform .16s ease;
+.karaoke-row.current-line { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+.karaoke-row.completed-line { opacity: 0; }
+.lyric-placeholder { color: rgba(255,224,188,.48); font-size: 12px; letter-spacing: 2px;
+    text-align: center; transition: opacity .5s ease; }
+body.lyrics-started .lyric-placeholder { opacity: 0; }
+.lyric-candle {
+    position: absolute; z-index: 2; bottom: 0; left: 18px; width: 12px; height: 36px;
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(90deg,#8c542d,#f1c58a 45%,#9b6336);
+    box-shadow: 0 0 18px rgba(255,158,69,.15); opacity: .72; pointer-events: none;
 }
-.karaoke-word.active {
-    color: #ffd18a;
-    font-weight: 800;
-    text-shadow: 0 0 7px rgba(255,184,91,.8), 0 0 17px rgba(255,153,48,.38);
-    transform: scale(1.08);
+.lyric-candle::before {
+    content: ""; position: absolute; left: 4px; top: -13px; width: 5px; height: 13px;
+    border-radius: 60% 40% 55% 45%; background: #ffd28a;
+    box-shadow: 0 0 9px 3px rgba(255,177,76,.55), 0 0 24px 8px rgba(255,139,47,.22);
+    transform-origin: 50% 100%; animation: candleFlicker 1.5s ease-in-out infinite alternate;
 }
-.karaoke-word.past { color: rgba(242,182,93,.9); }
-@media (max-width: 480px) {
-    .lyrics-box { height: 280px; max-height: 40vh; }
-    .karaoke-word { font-size: 14px; }
+@keyframes candleFlicker {
+    0% { transform: rotate(-5deg) scale(.92); opacity: .8; }
+    45% { transform: rotate(4deg) scale(1.08); opacity: 1; }
+    100% { transform: rotate(-2deg) scale(.96); opacity: .88; }
 }
-@media (prefers-reduced-motion: reduce) {
-    .karaoke-row, .karaoke-word { transition: none !important; }
-    .lyrics-box { scroll-behavior: auto; }
+@media (max-width:480px) {
+    .lyrics-box { height: 220px; max-height: 32vh; min-height: 180px; margin-inline: 2px; }
+    .karaoke-row { font-size: clamp(21px,6vw,29px); line-height: 1.85; padding-inline: 4px; }
+    .lyric-candle { left: 12px; transform: scale(.85); transform-origin: bottom left; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .karaoke-row,.lyrics-box::before,.lyric-placeholder { transition:none !important; }
+    .lyric-candle::before { animation:none; }
 }
 
 </style>
@@ -1232,7 +1235,8 @@ body {
 
             <div class="lyrics-box">
 
-                <div class="lyrics" id="lyrics" aria-label="متن آهنگ"></div>
+                <div class="lyrics" id="lyrics" aria-label="متن آهنگ"><div class="lyric-placeholder">برای شروع، دکمه پخش را بزن</div></div>
+                <div class="lyric-candle" aria-hidden="true"></div>
 
             </div>
 
@@ -1494,7 +1498,8 @@ forward.addEventListener(
 
 
 audio.addEventListener("ended", () => {
-    updateKaraoke(0);
+    document.body.classList.remove("lyrics-started");
+    updateKaraoke(-1);
     progress.value = 0;
     currentTime.textContent = "0:00";
     syncPlayerState();
@@ -1543,129 +1548,68 @@ document.addEventListener(
 
 
 
-// Word timestamps displayed as separate, right-to-left lyric rows.
-const karaokeCues = [
-    [28.41, 'این بوی همون عطره ازش خاطره داری'],
-    [32.95, 'این عکس همونیه که تنهاش نمیذاری'],
-    [37.83, 'این فکر همون فکره که هر لحظه باهاته'],
-    [42.55, 'این خواب همون خوابه که هرشب تو چشاته'],
-    [47.23, 'یه قلب مهربون تند تند میزنه'],
-    [51.90, 'میدونم این روزا همش حواست به منه'],
-    [56.59, 'بی تابی تو بی خوابی تو'],
-    [61.45, 'اینا همش نشونه های عاشق شدنه'],
-    [66.30, 'چیزی نمونده که دست دل تو رو بشه'],
-    [70.78, 'چیزی نمونده که ماجرای ما شروع بشه'],
-    [75.61, 'این بوی همون عطره ازش خاطره داری'],
-    [80.44, 'این عکس همونیه که تنهاش نمیذاری'],
-    [85.23, 'این فکر همون فکره که هر لحظه باهاته'],
-    [89.89, 'این خواب همون خوابه که هرشب تو چشاته'],
-    [114.03, 'از حس تو معلومه هوای منو داری'],
-    [118.29, 'معلومه که تنهایی و تنهام نمیذاری'],
-    [123.03, 'دلتنگی و دوس داری فقط مال تو باشم'],
-    [127.92, 'میمیرم اگه ثانیه ای از تو جدا شم'],
-    [134.81, 'حواست به منه دلت پیش منه'],
-    [139.39, 'خودت نمیگی چشات داد میزنه'],
-    [144.31, 'دلم تا تورو دید دوباره جون گرفت'],
-    [149.07, 'همین که اومدی کنار من بارون گرفت']
-];
-
 const lyricRows = [
-    { start: 28.41, text: 'این بوی همون عطره ازش خاطره داری' },
-    { start: 32.95, text: 'این عکس همونیه که تنهاش نمیذاری' },
-    { start: 37.83, text: 'این فکر همون فکره که هر لحظه باهاته' },
-    { start: 42.55, text: 'این خواب همون خوابه که هرشب تو چشاته' },
-    { start: 47.23, text: 'یه قلب مهربون تند تند میزنه' },
-    { start: 51.90, text: 'میدونم این روزا همش حواست به منه' },
-    { start: 56.59, text: 'بی تابی تو بی خوابی تو' },
-    { start: 61.45, text: 'اینا همش نشونه های عاشق شدنه' },
-    { start: 66.30, text: 'چیزی نمونده که دست دل تو رو بشه' },
-    { start: 70.78, text: 'چیزی نمونده که ماجرای ما شروع بشه' },
-    { start: 75.61, text: 'این بوی همون عطره ازش خاطره داری' },
-    { start: 80.44, text: 'این عکس همونیه که تنهاش نمیذاری' },
-    { start: 85.23, text: 'این فکر همون فکره که هر لحظه باهاته' },
-    { start: 89.89, text: 'این خواب همون خوابه که هرشب تو چشاته' },
-    { start: 114.03, text: 'از حس تو معلومه هوای منو داری' },
-    { start: 118.29, text: 'معلومه که تنهایی و تنهام نمیذاری' },
-    { start: 123.03, text: 'دلتنگی و دوس داری فقط مال تو باشم' },
-    { start: 127.92, text: 'میمیرم اگه ثانیه ای از تو جدا شم' },
-    { start: 134.81, text: 'حواست به منه دلت پیش منه' },
-    { start: 139.39, text: 'خودت نمیگی چشات داد میزنه' },
-    { start: 144.31, text: 'دلم تا تورو دید دوباره جون گرفت' },
-    { start: 149.07, text: 'همین که اومدی کنار من بارون گرفت' }
+    { start: 0.25, text: 'تو به جای منم داری زجر میکشی' },
+    { start: 4.20, text: 'داری دلخوشیو تو خودت میکشی' },
+    { start: 8.20, text: 'تو به جای منم پر غصه شدی' },
+    { start: 12.20, text: 'بمیرم واسه تو که شکسته شدی' },
+    { start: 20.23, text: 'نگران توام تو عزیز منی' },
+    { start: 24.25, text: 'آخه عاشقتم همه چیز منی' },
+    { start: 28.41, text: 'نگران توام یه دفعه گله کن' },
+    { start: 32.31, text: 'دیگه گریه نکن یکم حوصله کن' },
+    { start: 39.73, text: 'تو افسانه عشقی، تو قصه هایی' },
+    { start: 43.79, text: 'گناهه وگرنه میگفتم خدایی' },
+    { start: 47.77, text: 'دلم دیگه دلتنگیاش بی حسابه' },
+    { start: 51.88, text: 'اگه تو نباشی نمیشه بخوابه' },
+    { start: 55.85, text: 'عوض میکنم زندگی تو' },
+    { start: 59.69, text: 'دل من نمیتونه بی تو' },
+    { start: 63.66, text: 'تو رو تا ته خاطراتم کشیدم' },
+    { start: 67.83, text: 'به زیبایی تو کسی رو ندیدم' },
+    { start: 71.81, text: 'نگو دیگه آب از سر ما گذشته' },
+    { start: 75.73, text: 'نگو قصه ها بازی سرنوشته' },
+    { start: 79.78, text: 'تحمل کن این لحظه ها رو' },
+    { start: 83.71, text: 'یه دنیام عوض میشه با تو' },
+    { start: 92.23, text: 'تو که گریه کنی دل من میگیره' },
+    { start: 96.19, text: 'دیگه بسه نزار دل من بمیره' },
+    { start: 100.19, text: 'یه دفعه تو ازم آخه چیزی بخواه' },
+    { start: 104.23, text: 'نزا یخ بزنه همه دنیای ما' },
+    { start: 112.21, text: 'نگران توام تو عزیز منی' },
+    { start: 116.27, text: 'آخه عاشقتم همه چیز منی' },
+    { start: 120.11, text: 'نگران توام یه دفعه گله کن' },
+    { start: 124.39, text: 'دیگه گریه نکن یکم حوصله کن' }
 ];
 
 const lyricsElement = document.getElementById("lyrics");
-const karaokeWords = [];
 const karaokeLineElements = [];
 
-lyricRows.forEach((line, lineIndex) => {
+lyricRows.forEach((line) => {
     const row = document.createElement("div");
     row.className = "karaoke-row";
-
-    karaokeCues.forEach(([start, text], cueIndex) => {
-        const nextLineStart = lyricRows[lineIndex + 1]?.start ?? Infinity;
-        if (start < line.start || start >= nextLineStart) return;
-
-        const word = document.createElement("span");
-        word.className = "karaoke-word";
-        word.textContent = text;
-        row.appendChild(word);
-
-        karaokeWords.push({
-            start,
-            end: karaokeCues[cueIndex + 1]?.[0] ?? Infinity,
-            element: word,
-            lineIndex
-        });
-    });
-
+    row.textContent = line.text;
     karaokeLineElements.push(row);
     lyricsElement.appendChild(row);
 });
 
-let activeCueIndex = -1;
 let activeLineIndex = -1;
 
 function updateKaraoke(time) {
-    let low = 0;
-    let high = karaokeWords.length - 1;
     let found = -1;
-
-    while (low <= high) {
-        const mid = (low + high) >> 1;
-        const cue = karaokeWords[mid];
-        if (time < cue.start) high = mid - 1;
-        else if (time >= cue.end) low = mid + 1;
-        else { found = mid; break; }
+    for (let i = 0; i < lyricRows.length; i++) {
+        if (time >= lyricRows[i].start) found = i;
+        else break;
     }
-
-    if (found !== activeCueIndex) {
-        activeCueIndex = found;
-        karaokeWords.forEach((cue, index) => {
-            cue.element.classList.toggle("active", index === found);
-            cue.element.classList.toggle("past", found >= 0 && index < found);
-        });
-    }
-
-    const nextLineIndex = found >= 0 ? karaokeWords[found].lineIndex : -1;
-    if (nextLineIndex !== activeLineIndex) {
-        activeLineIndex = nextLineIndex;
-        karaokeLineElements.forEach((row, index) => {
-            row.classList.toggle("current-line", index === nextLineIndex);
-            row.classList.toggle("completed-line", nextLineIndex >= 0 && index < nextLineIndex);
-        });
-
-        if (nextLineIndex >= 0) {
-            const activeRow = karaokeLineElements[nextLineIndex];
-            const box = document.querySelector(".lyrics-box");
-            const rowRect = activeRow.getBoundingClientRect();
-            const boxRect = box.getBoundingClientRect();
-            if (rowRect.top < boxRect.top || rowRect.bottom > boxRect.bottom) {
-                activeRow.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
-        }
-    }
+    if (found === activeLineIndex) return;
+    activeLineIndex = found;
+    karaokeLineElements.forEach((row, index) => {
+        row.classList.toggle("current-line", index === found);
+        row.classList.toggle("completed-line", found >= 0 && index < found);
+    });
 }
+
+audio.addEventListener("play", () => {
+    document.body.classList.add("lyrics-started");
+    updateKaraoke(audio.currentTime);
+});
 
 audio.addEventListener("timeupdate", () => updateKaraoke(audio.currentTime));
 audio.addEventListener("seeked", () => updateKaraoke(audio.currentTime));
