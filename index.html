@@ -8,6 +8,9 @@
 
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+
 * {
     margin: 0;
     padding: 0;
@@ -1098,6 +1101,107 @@ body.lyrics-started .lyric-placeholder { opacity: 0; }
     .lyric-candle::before { animation:none; }
 }
 
+
+/* Persian typography + three-line lyric spotlight */
+body, button, input {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+.logo, .status, .small-title, .subtitle, .track-number, .now-playing,
+.video-caption, .footer, .time, .download-song {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+.lyrics-box {
+    height: 260px;
+    min-height: 230px;
+    max-height: 36vh;
+    border-radius: 22px;
+    border-color: rgba(255, 190, 112, .16);
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(255, 176, 91, .15), transparent 62%),
+        linear-gradient(145deg, rgba(42, 24, 12, .72), rgba(10, 7, 5, .88));
+}
+.lyrics {
+    overflow: hidden;
+    padding: 8px 14px;
+}
+.karaoke-row {
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 5px 16px;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-size: clamp(17px, 2.25vw, 25px);
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: 0;
+    filter: blur(3px);
+    opacity: 0;
+    transform: translateY(12px) scale(.96);
+    transition: opacity .55s ease, filter .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.karaoke-row.current-line {
+    top: 50%;
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-50%) scale(1);
+    color: #fff0d9;
+    font-size: clamp(20px, 2.8vw, 31px);
+    font-weight: 700;
+    text-shadow: 0 0 14px rgba(255, 183, 103, .5), 0 0 38px rgba(255, 143, 58, .24);
+}
+.karaoke-row.previous-line {
+    top: 13%;
+    opacity: .35;
+    filter: blur(1.5px);
+    transform: translateY(0) scale(.88);
+    color: rgba(255, 222, 187, .7);
+}
+.karaoke-row.next-line {
+    top: 76%;
+    opacity: .42;
+    filter: blur(1.2px);
+    transform: translateY(-10%) scale(.9);
+    color: rgba(255, 222, 187, .75);
+}
+.karaoke-row.completed-line {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-22px) scale(.94);
+}
+.lyric-placeholder {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    letter-spacing: 0;
+    font-size: 13px;
+}
+.lyric-candle {
+    opacity: .55;
+    transform: scale(.85);
+    transform-origin: bottom left;
+}
+.song-title, .big-title {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+@media (max-width: 480px) {
+    .lyrics-box {
+        height: 235px;
+        min-height: 215px;
+        max-height: 34vh;
+        border-radius: 18px;
+    }
+    .karaoke-row {
+        padding-inline: 8px;
+        font-size: 16px;
+    }
+    .karaoke-row.current-line {
+        font-size: clamp(19px, 5.5vw, 25px);
+    }
+    .karaoke-row.previous-line, .karaoke-row.next-line {
+        font-size: 15px;
+    }
+}
+
 </style>
 </head>
 
@@ -1549,34 +1653,39 @@ document.addEventListener(
 
 
 const lyricRows = [
-    { start: 0.25, text: 'تو به جای منم داری زجر میکشی' },
-    { start: 4.20, text: 'داری دلخوشیو تو خودت میکشی' },
-    { start: 8.20, text: 'تو به جای منم پر غصه شدی' },
-    { start: 12.20, text: 'بمیرم واسه تو که شکسته شدی' },
-    { start: 20.23, text: 'نگران توام تو عزیز منی' },
-    { start: 24.25, text: 'آخه عاشقتم همه چیز منی' },
-    { start: 28.41, text: 'نگران توام یه دفعه گله کن' },
-    { start: 32.31, text: 'دیگه گریه نکن یکم حوصله کن' },
-    { start: 39.73, text: 'تو افسانه عشقی، تو قصه هایی' },
-    { start: 43.79, text: 'گناهه وگرنه میگفتم خدایی' },
-    { start: 47.77, text: 'دلم دیگه دلتنگیاش بی حسابه' },
-    { start: 51.88, text: 'اگه تو نباشی نمیشه بخوابه' },
-    { start: 55.85, text: 'عوض میکنم زندگی تو' },
-    { start: 59.69, text: 'دل من نمیتونه بی تو' },
-    { start: 63.66, text: 'تو رو تا ته خاطراتم کشیدم' },
-    { start: 67.83, text: 'به زیبایی تو کسی رو ندیدم' },
-    { start: 71.81, text: 'نگو دیگه آب از سر ما گذشته' },
-    { start: 75.73, text: 'نگو قصه ها بازی سرنوشته' },
-    { start: 79.78, text: 'تحمل کن این لحظه ها رو' },
-    { start: 83.71, text: 'یه دنیام عوض میشه با تو' },
-    { start: 92.23, text: 'تو که گریه کنی دل من میگیره' },
-    { start: 96.19, text: 'دیگه بسه نزار دل من بمیره' },
-    { start: 100.19, text: 'یه دفعه تو ازم آخه چیزی بخواه' },
-    { start: 104.23, text: 'نزا یخ بزنه همه دنیای ما' },
-    { start: 112.21, text: 'نگران توام تو عزیز منی' },
-    { start: 116.27, text: 'آخه عاشقتم همه چیز منی' },
-    { start: 120.11, text: 'نگران توام یه دفعه گله کن' },
-    { start: 124.39, text: 'دیگه گریه نکن یکم حوصله کن' }
+    { start: 20.67, text: 'هر شب دل من کارش اینه' },
+    { start: 24.50, text: 'جلو عکست میشینه' },
+    { start: 27.03, text: 'میدونم راهی نیست غیر از تنهایی' },
+    { start: 34.61, text: 'دنیام شده تاریک و تیره' },
+    { start: 38.15, text: 'داره قلبم میمیره' },
+    { start: 40.92, text: 'آخه امشب باز حس کردم اینجایی' },
+    { start: 48.80, text: 'گریه هر شب من' },
+    { start: 50.95, text: 'شده عادت تنهایی' },
+    { start: 53.99, text: 'عشق تو تو دل من' },
+    { start: 56.05, text: 'شده باعث رسوایی' },
+    { start: 58.93, text: 'وای از تنهایی' },
+    { start: 62.72, text: 'قلب دیوونه من' },
+    { start: 64.91, text: 'هنوزم دوست داره' },
+    { start: 67.72, text: 'همدم گریه من' },
+    { start: 69.98, text: 'شب و این در و دیواره' },
+    { start: 72.76, text: 'وای از تنهایی' },
+    { start: 103.89, text: 'شاید دیگه از یادت رفتم' },
+    { start: 107.87, text: 'دارم از پا می‌افتم' },
+    { start: 110.41, text: 'ولی باز قلب من آروم نمیشه' },
+    { start: 117.95, text: 'تنهام غم تو باز دوباره' },
+    { start: 121.49, text: 'تو دلم پا میذاره' },
+    { start: 124.30, text: 'تو که رفتی اون میمونه' },
+    { start: 126.74, text: 'همیشه' },
+    { start: 132.20, text: 'هرکی میبینه منو' },
+    { start: 134.42, text: 'میگه از دنیا سیره' },
+    { start: 137.22, text: 'تقصیر چشم تو بود' },
+    { start: 139.52, text: 'دل من بی‌تقصیره' },
+    { start: 142.27, text: 'وای از تنهایی' },
+    { start: 146.06, text: 'خسته خسته منم' },
+    { start: 148.30, text: 'دیگه طاقت ندارم' },
+    { start: 151.11, text: 'کاش بدونی عزیزم' },
+    { start: 153.36, text: 'هنوزم دوست دارم' },
+    { start: 155.84, text: 'تو واسه من دنیایی' }
 ];
 
 const lyricsElement = document.getElementById("lyrics");
@@ -1602,7 +1711,9 @@ function updateKaraoke(time) {
     activeLineIndex = found;
     karaokeLineElements.forEach((row, index) => {
         row.classList.toggle("current-line", index === found);
-        row.classList.toggle("completed-line", found >= 0 && index < found);
+        row.classList.toggle("previous-line", index === found - 1);
+        row.classList.toggle("next-line", index === found + 1);
+        row.classList.toggle("completed-line", found >= 0 && index < found - 1);
     });
 }
 
