@@ -1543,6 +1543,68 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
     .letter-line { font-size: 22px; }
 }
 
+
+/* Preview v15: couple figures completely black */
+.couple-scene .man-figure *, .couple-scene .woman-figure * {
+    fill: #000000 !important;
+    stroke: #000000 !important;
+}
+
+/* Preview v17: very gentle notes rising from the bottom */
+.lyric-notes{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+.lyric-notes.show{opacity:1}
+.lyric-notes .orbit-note{position:absolute;bottom:-28px;font-size:21px;color:#ffd28a;text-shadow:0 0 8px rgba(255,190,105,.75);opacity:0;animation:noteRiseGentle 8.8s cubic-bezier(.37,0,.63,1) infinite;will-change:transform,opacity;backface-visibility:hidden}
+.lyric-notes .orbit-note:nth-child(1){left:14%;animation-delay:-.4s}
+.lyric-notes .orbit-note:nth-child(2){left:26%;animation-delay:-2.1s;font-size:17px;color:#ffb3a7}
+.lyric-notes .orbit-note:nth-child(3){left:38%;animation-delay:-4s;font-size:24px;color:#fff3d6}
+.lyric-notes .orbit-note:nth-child(4){left:50%;animation-delay:-1.2s;font-size:18px;color:#ffc477}
+.lyric-notes .orbit-note:nth-child(5){left:62%;animation-delay:-5.3s;font-size:22px;color:#ffd28a}
+.lyric-notes .orbit-note:nth-child(6){left:73%;animation-delay:-3.1s;font-size:16px;color:#ffb3a7}
+.lyric-notes .orbit-note:nth-child(7){left:83%;animation-delay:-6.2s;font-size:23px;color:#fff3d6}
+.lyric-notes .orbit-note:nth-child(8){left:91%;animation-delay:-4.8s;font-size:19px;color:#ffc477}
+.lyric-notes.paused .orbit-note{animation-play-state:paused!important}
+@keyframes noteRiseGentle{
+0%{opacity:0;transform:translate3d(0,18px,0) rotate(-6deg) scale(.82)}
+14%{opacity:.9}
+38%{opacity:.95;transform:translate3d(10px,-82px,0) rotate(5deg) scale(.96)}
+68%{opacity:.88;transform:translate3d(-8px,-164px,0) rotate(-4deg) scale(1.02)}
+88%{opacity:.55}
+100%{opacity:0;transform:translate3d(6px,-238px,0) rotate(6deg) scale(1.05)}
+}
+@media(max-width:480px){.lyric-notes .orbit-note{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lyric-notes .orbit-note{animation:none!important;opacity:.85;bottom:24px}}
+/* Distinct black silhouettes: short-haired boy in trousers, long-haired girl in a dress */
+.couple-scene .man-figure *, .couple-scene .woman-figure *{fill:#000!important;stroke:#000!important}
+
+
+/* Preview v19: mobile performance + gentle rising notes (preview only) */
+.lyrics-box{contain:layout paint}
+.lyric-notes{contain:layout paint;transform:translateZ(0)}
+@media (max-width:768px){
+  html,body{overflow-x:hidden}
+  .lyrics-box{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 12px 28px rgba(0,0,0,.28)!important;transform:translateZ(0)}
+  .lyrics-box::before{filter:blur(8px)!important;animation-duration:7.5s!important}
+  .lyric-halo{filter:blur(8px)!important;animation-duration:8s!important}
+  .lyric-dust span:nth-child(even){display:none!important}
+  .lyric-dust span{animation-duration:10s!important}
+  .sky .star:nth-child(3n){display:none!important}
+  .shooting-star{display:none!important}
+  .record{box-shadow:0 14px 30px rgba(0,0,0,.35)!important}
+  .karaoke-row{filter:none!important;text-shadow:0 0 10px rgba(255,190,105,.35)!important;transition:opacity .35s ease,transform .35s ease!important}
+  .letter-scene,.couple-scene{filter:none!important}
+  .lyric-notes .orbit-note{font-size:18px;text-shadow:0 0 7px rgba(255,190,105,.65)}
+  .lyric-notes .orbit-note:nth-child(7),.lyric-notes .orbit-note:nth-child(8){display:none}
+  .visualizer.playing .bar{animation-duration:1.15s!important}
+}
+@media (hover:none),(pointer:coarse){
+  .lyrics-box{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+
+/* Preview v19: a few more gentle stars; notes 2:01-2:40 */
+.sky .extra-star{width:3px;height:3px;opacity:.72;animation-duration:4.6s;will-change:opacity,transform}
+@media(max-width:768px){.sky .extra-star:nth-of-type(3n){display:none!important}}
+
 </style>
 </head>
 
@@ -1562,6 +1624,17 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
     <div class="star" style="top:60%;left:78%;"></div>
     <div class="star" style="top:70%;left:20%;"></div>
     <div class="star" style="top:75%;left:50%;"></div>
+
+    <div class="star extra-star" style="top:6%;left:31%;animation-delay:-.7s"></div>
+    <div class="star extra-star" style="top:10%;left:64%;animation-delay:-1.8s"></div>
+    <div class="star extra-star" style="top:21%;left:8%;animation-delay:-2.4s"></div>
+    <div class="star extra-star" style="top:28%;left:91%;animation-delay:-.3s"></div>
+    <div class="star extra-star" style="top:36%;left:47%;animation-delay:-3.1s"></div>
+    <div class="star extra-star" style="top:52%;left:88%;animation-delay:-1.2s"></div>
+    <div class="star extra-star" style="top:58%;left:6%;animation-delay:-2.8s"></div>
+    <div class="star extra-star" style="top:66%;left:63%;animation-delay:-.9s"></div>
+    <div class="star extra-star" style="top:82%;left:28%;animation-delay:-2s"></div>
+    <div class="star extra-star" style="top:86%;left:76%;animation-delay:-3.5s"></div>
 
     <div class="moon"></div>
 
@@ -1701,7 +1774,7 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
                         <path d="M38 174 Q210 158 382 174" stroke="rgba(255,199,126,.35)" stroke-width="2" fill="none"/>
                         <path class="heart-thread" d="M150 96 Q183 72 207 88 Q232 104 270 91" stroke="#ffc477" stroke-width="2" fill="none" stroke-linecap="round"/>
                         <g class="man-figure">
-                            <circle cx="105" cy="58" r="15" fill="#1b130e" stroke="#f0b269" stroke-width="2"/>
+                            <circle cx="105" cy="58" r="15" fill="#000"/><path d="M90 55 Q105 38 121 55 Q112 47 105 48 Q97 47 90 55Z" fill="#000"/>
                             <path d="M105 74 L101 122 L88 168 M101 122 L118 168" stroke="#1b130e" stroke-width="15" stroke-linecap="round" fill="none"/>
                             <path d="M105 74 L101 122 L88 168 M101 122 L118 168" stroke="rgba(240,178,105,.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
                             <path d="M103 84 L82 112" stroke="#1b130e" stroke-width="11" stroke-linecap="round"/>
@@ -1712,8 +1785,8 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
                         </g>
                         <g class="woman-figure">
                             <circle cx="315" cy="58" r="15" fill="#21131a" stroke="#f2a7a0" stroke-width="2"/>
-                            <path d="M300 52 Q315 34 331 52 Q337 82 327 96 Q315 86 303 96 Q294 80 300 52Z" fill="#2a1720"/>
-                            <path d="M315 74 L296 166 Q315 176 335 166 Z" fill="#24141d" stroke="rgba(242,167,160,.65)" stroke-width="2"/>
+                            <path d="M298 50 Q315 30 333 50 Q341 88 330 108 Q315 94 300 108 Q289 86 298 50Z" fill="#000"/><circle cx="333" cy="45" r="5" fill="#000"/>
+                            <path d="M315 72 C305 92 294 128 288 166 Q315 178 343 166 C337 128 326 92 315 72Z" fill="#000"/>
                             <path d="M322 86 L343 113" stroke="#24141d" stroke-width="10" stroke-linecap="round"/>
                             <g class="woman-arm">
                                 <path d="M309 86 L270 94" stroke="#24141d" stroke-width="10" stroke-linecap="round"/>
@@ -1726,6 +1799,12 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
                             <path class="heart-spark" d="M210 72 L214 84 L226 88 L214 92 L210 104 L206 92 L194 88 L206 84 Z" fill="#ffd28a"/>
                         </g>
                     </svg>
+                </div>
+
+                
+                <div class="lyric-notes" id="lyricNotes" aria-hidden="true">
+                    <span class="orbit-note">♪</span><span class="orbit-note">♫</span><span class="orbit-note">♩</span><span class="orbit-note">♬</span>
+                    <span class="orbit-note">♪</span><span class="orbit-note">♫</span><span class="orbit-note">♩</span><span class="orbit-note">♬</span>
                 </div>
                 <div class="lyric-candle" aria-hidden="true"></div>
 
@@ -1821,6 +1900,7 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
 
 <audio
     id="audio"
+    preload="metadata"
     src="./song.mp3">
 </audio>
 
@@ -1885,17 +1965,18 @@ audio.addEventListener(
 );
 
 
+let lastShownSecond = -1;
 audio.addEventListener(
     "timeupdate",
     () => {
-
-        currentTime.textContent =
-            formatTime(audio.currentTime);
-
+        const shownSecond = Math.floor(audio.currentTime);
+        if (shownSecond !== lastShownSecond) {
+            lastShownSecond = shownSecond;
+            currentTime.textContent = formatTime(audio.currentTime);
+        }
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
             progress.value = (audio.currentTime / audio.duration) * 100;
         }
-
     }
 );
 
@@ -1982,6 +2063,7 @@ audio.addEventListener("ended", () => {
 
 const cursorGlow =
     document.createElement("div");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 cursorGlow.style.position = "fixed";
 
@@ -2000,21 +2082,19 @@ cursorGlow.style.background =
 
 cursorGlow.style.zIndex = "2";
 
-document.body.appendChild(cursorGlow);
+if (finePointer) document.body.appendChild(cursorGlow);
 
 
-document.addEventListener(
-    "mousemove",
-    (e) => {
-
-        cursorGlow.style.left =
-            e.clientX + "px";
-
-        cursorGlow.style.top =
-            e.clientY + "px";
-
-    }
-);
+if (finePointer) {
+    let glowFrame = 0;
+    document.addEventListener("mousemove", (e) => {
+        if (glowFrame) return;
+        glowFrame = requestAnimationFrame(() => {
+            cursorGlow.style.transform = `translate(${e.clientX - 125}px, ${e.clientY - 125}px)`;
+            glowFrame = 0;
+        });
+    }, { passive: true });
+}
 
 
 
@@ -2096,6 +2176,7 @@ audio.addEventListener("pause", () => {
 });
 
 let activeLineIndex = -1;
+let lastTypedCount = -1;
 const TYPEWRITER_DURATION = 1.65;
 
 function updateKaraoke(time) {
@@ -2107,6 +2188,7 @@ function updateKaraoke(time) {
 
     if (found !== activeLineIndex) {
         activeLineIndex = found;
+        lastTypedCount = -1;
         karaokeLineElements.forEach((item, index) => {
             item.row.classList.toggle("current-line", index === found);
             item.row.classList.remove("prev-line", "next-line");
@@ -2120,7 +2202,10 @@ function updateKaraoke(time) {
         const elapsed = Math.max(0, time - lyricRows[found].start);
         const chars = Array.from(lyricRows[found].text);
         const visibleCount = Math.min(chars.length, Math.ceil(chars.length * Math.min(1, elapsed / TYPEWRITER_DURATION)));
-        karaokeLineElements[found].typedText.textContent = chars.slice(0, visibleCount).join("");
+        if (visibleCount !== lastTypedCount) {
+            lastTypedCount = visibleCount;
+            karaokeLineElements[found].typedText.textContent = chars.slice(0, visibleCount).join("");
+        }
     }
 }
 
@@ -2132,6 +2217,27 @@ audio.addEventListener("play", () => {
 audio.addEventListener("timeupdate", () => updateKaraoke(audio.currentTime));
 audio.addEventListener("seeked", () => updateKaraoke(audio.currentTime));
 
+
+
+const lyricNotes = document.getElementById("lyricNotes");
+let notesShowing = null;
+let notesPaused = null;
+function updateLyricNotes(time) {
+    const shouldShow = time >= 121 && time < 160;
+    if (shouldShow !== notesShowing) {
+        notesShowing = shouldShow;
+        lyricNotes.classList.toggle("show", shouldShow);
+    }
+    if (audio.paused !== notesPaused) {
+        notesPaused = audio.paused;
+        lyricNotes.classList.toggle("paused", audio.paused);
+    }
+}
+audio.addEventListener("play", () => updateLyricNotes(audio.currentTime));
+audio.addEventListener("pause", () => updateLyricNotes(audio.currentTime));
+audio.addEventListener("timeupdate", () => updateLyricNotes(audio.currentTime));
+audio.addEventListener("seeked", () => updateLyricNotes(audio.currentTime));
+audio.addEventListener("ended", () => updateLyricNotes(0));
 
 </script>
 
