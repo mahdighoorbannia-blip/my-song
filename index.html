@@ -1544,12 +1544,6 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
 }
 
 
-/* Preview v15: couple figures completely black */
-.couple-scene .man-figure *, .couple-scene .woman-figure * {
-    fill: #000000 !important;
-    stroke: #000000 !important;
-}
-
 /* Preview v17: very gentle notes rising from the bottom */
 .lyric-notes{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
 .lyric-notes.show{opacity:1}
@@ -1573,11 +1567,9 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
 }
 @media(max-width:480px){.lyric-notes .orbit-note{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.lyric-notes .orbit-note{animation:none!important;opacity:.85;bottom:24px}}
-/* Distinct black silhouettes: short-haired boy in trousers, long-haired girl in a dress */
-.couple-scene .man-figure *, .couple-scene .woman-figure *{fill:#000!important;stroke:#000!important}
 
 
-/* Preview v19: mobile performance + gentle rising notes (preview only) */
+/* Preview v20: mobile performance + gentle rising notes (preview only) */
 .lyrics-box{contain:layout paint}
 .lyric-notes{contain:layout paint;transform:translateZ(0)}
 @media (max-width:768px){
@@ -1601,7 +1593,7 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
 }
 
 
-/* Preview v19: a few more gentle stars; notes 2:01-2:40 */
+/* Preview v20: a few more gentle stars; notes 2:01-2:40 */
 .sky .extra-star{width:3px;height:3px;opacity:.72;animation-duration:4.6s;will-change:opacity,transform}
 @media(max-width:768px){.sky .extra-star:nth-of-type(3n){display:none!important}}
 
@@ -1774,7 +1766,7 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
                         <path d="M38 174 Q210 158 382 174" stroke="rgba(255,199,126,.35)" stroke-width="2" fill="none"/>
                         <path class="heart-thread" d="M150 96 Q183 72 207 88 Q232 104 270 91" stroke="#ffc477" stroke-width="2" fill="none" stroke-linecap="round"/>
                         <g class="man-figure">
-                            <circle cx="105" cy="58" r="15" fill="#000"/><path d="M90 55 Q105 38 121 55 Q112 47 105 48 Q97 47 90 55Z" fill="#000"/>
+                            <circle cx="105" cy="58" r="15" fill="#1b130e" stroke="#f0b269" stroke-width="2"/>
                             <path d="M105 74 L101 122 L88 168 M101 122 L118 168" stroke="#1b130e" stroke-width="15" stroke-linecap="round" fill="none"/>
                             <path d="M105 74 L101 122 L88 168 M101 122 L118 168" stroke="rgba(240,178,105,.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
                             <path d="M103 84 L82 112" stroke="#1b130e" stroke-width="11" stroke-linecap="round"/>
@@ -1785,8 +1777,8 @@ body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
                         </g>
                         <g class="woman-figure">
                             <circle cx="315" cy="58" r="15" fill="#21131a" stroke="#f2a7a0" stroke-width="2"/>
-                            <path d="M298 50 Q315 30 333 50 Q341 88 330 108 Q315 94 300 108 Q289 86 298 50Z" fill="#000"/><circle cx="333" cy="45" r="5" fill="#000"/>
-                            <path d="M315 72 C305 92 294 128 288 166 Q315 178 343 166 C337 128 326 92 315 72Z" fill="#000"/>
+                            <path d="M300 52 Q315 34 331 52 Q337 82 327 96 Q315 86 303 96 Q294 80 300 52Z" fill="#2a1720"/>
+                            <path d="M315 74 L296 166 Q315 176 335 166 Z" fill="#24141d" stroke="rgba(242,167,160,.65)" stroke-width="2"/>
                             <path d="M322 86 L343 113" stroke="#24141d" stroke-width="10" stroke-linecap="round"/>
                             <g class="woman-arm">
                                 <path d="M309 86 L270 94" stroke="#24141d" stroke-width="10" stroke-linecap="round"/>
