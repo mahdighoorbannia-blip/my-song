@@ -8,7 +8,7 @@
 
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
 
 * {
@@ -1086,6 +1086,453 @@ body, button, input {
     .karaoke-row .typed-text::after { animation: none; }
 }
 
+
+/* B Mitra + animated letter scene */
+@font-face {
+    font-family: 'B Mitra';
+    src: url('https://rtlfonts.com/fonts/b-mitra/B-Mitra_rtlfonts.com.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+.karaoke-row, .lyric-placeholder {
+    font-family: 'B Nazanin', 'Vazirmatn', Tahoma, sans-serif;
+}
+.karaoke-row {
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 400;
+    line-height: 1.65;
+    transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.lyric-placeholder { font-size: 19px; }
+body.letter-active .karaoke-row.current-line {
+    transform: translateY(-74px) scale(.92);
+}
+.letter-scene {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 14px;
+    width: min(330px, 78%);
+    height: 154px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 34px) rotate(-4deg) scale(.94);
+    filter: drop-shadow(0 18px 28px rgba(0,0,0,.48));
+}
+.letter-scene.show { animation: letterScene 4.25s ease forwards; }
+.letter-paper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    padding: 20px 24px 16px;
+    direction: rtl;
+    color: #4a2d1b;
+    border: 1px solid rgba(122,82,43,.28);
+    border-radius: 5px 14px 6px 12px;
+    background:
+        linear-gradient(90deg, rgba(190,72,54,.20) 0 1px, transparent 1px) right 18px top 0 / 1px 100% no-repeat,
+        repeating-linear-gradient(180deg, transparent 0 31px, rgba(91,111,145,.20) 31px 32px),
+        linear-gradient(145deg, #fff8e7, #f3dfba 72%, #e8cfa3);
+    box-shadow: inset 0 0 28px rgba(126,82,35,.16);
+}
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 82% 18%, rgba(255,255,255,.72), transparent 34%), radial-gradient(circle at 12% 88%, rgba(151,96,42,.16), transparent 38%);
+}
+.letter-line {
+    position: relative;
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 8px 3px 0;
+    font-family: 'B Nazanin', 'Vazirmatn', Tahoma, sans-serif;
+    font-size: 25px;
+    line-height: 1.28;
+    white-space: nowrap;
+    clip-path: inset(0 0 0 100%);
+}
+.letter-scene.show .letter-line:nth-child(1) { animation: handwriting .75s ease .35s forwards; }
+.letter-scene.show .letter-line:nth-child(2) { animation: handwriting 1.05s ease 1.05s forwards; }
+.letter-scene.show .letter-line:nth-child(3) { animation: handwriting .85s ease 2.05s forwards; }
+.letter-heart {
+    position: absolute;
+    left: 22px;
+    bottom: 13px;
+    color: #a43d32;
+    font-size: 20px;
+    opacity: 0;
+    transform: scale(.4) rotate(-12deg);
+}
+.letter-scene.show .letter-heart { animation: letterHeart .55s ease 2.85s forwards; }
+.letter-pen {
+    position: absolute;
+    z-index: 2;
+    right: 28px;
+    top: 28px;
+    width: 58px;
+    height: 58px;
+    opacity: 0;
+    transform-origin: 18% 82%;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.28));
+}
+.letter-scene.show .letter-pen { animation: penWriting 2.75s ease-in-out .3s forwards; }
+.letter-scene.paused, .letter-scene.paused * { animation-play-state: paused !important; }
+@keyframes letterScene {
+    0% { opacity: 0; transform: translate(-50%, 38px) rotate(-5deg) scale(.92); }
+    13% { opacity: 1; transform: translate(-50%, 0) rotate(-2deg) scale(1); }
+    82% { opacity: 1; transform: translate(-50%, -3px) rotate(-1deg) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, 30px) rotate(2deg) scale(.96); }
+}
+@keyframes handwriting { to { clip-path: inset(0 0 0 0); } }
+@keyframes letterHeart { to { opacity: .9; transform: scale(1) rotate(-8deg); } }
+@keyframes penWriting {
+    0% { opacity: 0; transform: translate(8px,0) rotate(8deg); }
+    8% { opacity: 1; }
+    30% { transform: translate(-118px,5px) rotate(2deg); }
+    38% { transform: translate(2px,35px) rotate(8deg); }
+    63% { transform: translate(-172px,40px) rotate(1deg); }
+    71% { transform: translate(0,68px) rotate(8deg); }
+    92% { opacity: 1; transform: translate(-128px,72px) rotate(2deg); }
+    100% { opacity: 0; transform: translate(-140px,62px) rotate(-4deg); }
+}
+@media (max-width: 480px) {
+    .karaoke-row { font-size: clamp(25px, 7vw, 34px); }
+    body.letter-active .karaoke-row.current-line { transform: translateY(-68px) scale(.9); }
+    .letter-scene { width: min(300px, 84%); height: 142px; bottom: 10px; }
+    .letter-paper { padding: 17px 20px 13px; }
+    .letter-line { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .letter-scene.show, .letter-scene.show .letter-line, .letter-scene.show .letter-heart { animation: none; }
+    .letter-scene.show { opacity: 1; transform: translate(-50%,0) rotate(-2deg); }
+    .letter-scene.show .letter-line { clip-path: inset(0); }
+    .letter-pen { display: none; }
+}
+
+
+/* Emotional Nastaliq lyric presentation + couple scene */
+.karaoke-row {
+    font-size: clamp(25px, 3.6vw, 38px);
+    line-height: 2.15;
+    padding-top: 0;
+    transition: opacity .9s ease, filter .9s ease, transform 1s cubic-bezier(.2,.7,.2,1);
+}
+.karaoke-row .typed-text { display: inline-block; }
+.karaoke-row .lyric-word {
+    display: inline-block;
+    margin-inline: .12em;
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(14px) scale(.96);
+}
+.karaoke-row.current-line .lyric-word {
+    animation: lyricWordIn .85s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+.karaoke-row .typed-text::after { display: none; }
+.karaoke-row.prev-line, .karaoke-row.next-line {
+    opacity: .16;
+    filter: blur(1.5px);
+    pointer-events: none;
+}
+.karaoke-row.prev-line { transform: translateY(-82px) scale(.82); }
+.karaoke-row.next-line { transform: translateY(82px) scale(.82); }
+body.scene-active .karaoke-row.prev-line,
+body.scene-active .karaoke-row.next-line { opacity: 0; }
+body.scene-active .karaoke-row.current-line { transform: translateY(-76px) scale(.92); }
+.lyric-placeholder { font-size: 21px; line-height: 2; }
+.letter-line { font-size: 22px; line-height: 1.72; margin-bottom: 0; }
+.letter-paper { padding-top: 13px; }
+.lyric-dust { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lyric-dust span {
+    position: absolute;
+    bottom: -8px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255,205,139,.75);
+    box-shadow: 0 0 9px 2px rgba(255,178,92,.35);
+    opacity: 0;
+}
+body.lyrics-started .lyric-dust span { animation: dustRise 7s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes lyricWordIn {
+    0% { opacity: 0; filter: blur(7px); transform: translateY(14px) scale(.96); }
+    55% { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+@keyframes dustRise {
+    0% { opacity: 0; transform: translate3d(0,0,0) scale(.7); }
+    18% { opacity: .75; }
+    72% { opacity: .35; }
+    100% { opacity: 0; transform: translate3d(var(--x),-245px,0) scale(1.25); }
+}
+.couple-scene {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 8px;
+    width: min(410px, 92%);
+    height: 174px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 26px) scale(.96);
+    filter: drop-shadow(0 16px 24px rgba(0,0,0,.42));
+}
+.couple-scene.show { animation: coupleScene 4.35s ease forwards; }
+.couple-scene svg { width: 100%; height: 100%; overflow: visible; }
+.couple-moon { opacity: .9; }
+.man-figure, .woman-figure { transform-box: fill-box; }
+.couple-scene.show .man-figure { animation: manReachLean 3.6s ease-in-out .25s forwards; transform-origin: 50% 100%; }
+.couple-scene.show .woman-figure { animation: womanDistance 3.6s ease-in-out .25s forwards; transform-origin: 50% 100%; }
+.man-arm { transform-box: fill-box; transform-origin: 8% 12%; transform: rotate(38deg); }
+.couple-scene.show .man-arm { animation: manArmReach 2.2s cubic-bezier(.2,.7,.2,1) .45s forwards; }
+.woman-arm { transform-box: fill-box; transform-origin: 92% 12%; transform: rotate(-24deg); }
+.couple-scene.show .woman-arm { animation: womanArmHesitate 2.6s ease-in-out .7s forwards; }
+.heart-left, .heart-right { transform-box: fill-box; }
+.couple-scene.show .heart-left { animation: heartLeftBreak 3.2s ease-in-out .55s forwards; }
+.couple-scene.show .heart-right { animation: heartRightBreak 3.2s ease-in-out .55s forwards; }
+.heart-thread { stroke-dasharray: 5 7; opacity: 0; }
+.couple-scene.show .heart-thread { animation: heartThread 2.8s ease .8s forwards; }
+.heart-spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.couple-scene.show .heart-spark { animation: heartSpark 1.5s ease 1.15s forwards; }
+.couple-scene.paused, .couple-scene.paused * { animation-play-state: paused !important; }
+@keyframes coupleScene {
+    0% { opacity: 0; transform: translate(-50%,30px) scale(.95); }
+    13% { opacity: 1; transform: translate(-50%,0) scale(1); }
+    84% { opacity: 1; transform: translate(-50%,-2px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%,24px) scale(.97); }
+}
+@keyframes manReachLean { 0% { transform: translateX(0) rotate(0); } 55%,100% { transform: translateX(13px) rotate(2.5deg); } }
+@keyframes womanDistance { 0% { transform: translateX(0) rotate(0); } 55%,100% { transform: translateX(9px) rotate(1.5deg); } }
+@keyframes manArmReach { 0% { transform: rotate(38deg); } 100% { transform: rotate(-7deg); } }
+@keyframes womanArmHesitate { 0% { transform: rotate(-24deg); } 45% { transform: rotate(18deg); } 100% { transform: rotate(-8deg); } }
+@keyframes heartLeftBreak { 0% { transform: translate(0,0) rotate(0); } 45% { transform: translate(-5px,2px) rotate(-4deg); } 100% { transform: translate(-10px,8px) rotate(-8deg); } }
+@keyframes heartRightBreak { 0% { transform: translate(0,0) rotate(0); } 45% { transform: translate(5px,1px) rotate(4deg); } 100% { transform: translate(11px,6px) rotate(8deg); } }
+@keyframes heartThread { 0% { opacity: 0; stroke-dashoffset: 40; } 35% { opacity: .75; } 100% { opacity: .18; stroke-dashoffset: 0; } }
+@keyframes heartSpark { 0% { opacity: 0; transform: scale(.4) rotate(0); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) rotate(35deg); } }
+@media (max-width: 480px) {
+    .karaoke-row { font-size: clamp(23px, 7vw, 32px); line-height: 2.05; }
+    .karaoke-row.prev-line { transform: translateY(-74px) scale(.8); }
+    .karaoke-row.next-line { transform: translateY(74px) scale(.8); }
+    body.scene-active .karaoke-row.current-line { transform: translateY(-70px) scale(.9); }
+    .couple-scene { height: 158px; bottom: 4px; }
+    .letter-line { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .karaoke-row .lyric-word { opacity: 1; filter: none; transform: none; animation: none !important; }
+    .lyric-dust { display: none; }
+    .couple-scene.show { animation: none; opacity: 1; transform: translate(-50%,0); }
+    .couple-scene * { animation: none !important; }
+    .man-arm { transform: rotate(-7deg); }
+}
+
+
+/* B Nazanin + classic typewriter lyrics */
+@font-face {
+    font-family: 'B Nazanin';
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/fonts/B_Nazanin/BNazanin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'B Nazanin';
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/fonts/B_Nazanin/BNazaninBd.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+.karaoke-row, .lyric-placeholder, .letter-line {
+    font-family: 'B Nazanin', 'Vazirmatn', Tahoma, sans-serif;
+}
+.karaoke-row {
+    font-size: clamp(31px, 4.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.55;
+}
+.lyric-placeholder { font-size: 22px; line-height: 1.6; }
+.letter-line { font-size: 28px; line-height: 1.35; }
+.karaoke-row .typed-text::after { display: inline-block; }
+.karaoke-row.prev-line, .karaoke-row.next-line { opacity: 0 !important; }
+.lyric-dust { display: none; }
+@media (max-width: 480px) {
+    .karaoke-row { font-size: clamp(29px, 8vw, 38px); }
+    .letter-line { font-size: 25px; }
+}
+
+
+/* Restored light halo + refined couple scene */
+.lyrics-box::before {
+    width: min(92%, 560px);
+    background:
+        radial-gradient(circle, rgba(255,214,151,.34) 0%, rgba(255,174,82,.18) 34%, rgba(255,132,55,.07) 58%, transparent 74%);
+    filter: blur(18px);
+}
+body.lyrics-started .lyrics-box::before { animation: haloBreath 4.8s ease-in-out infinite; }
+.lyric-halo {
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    width: min(86%, 520px);
+    height: 150px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.86);
+    background:
+        radial-gradient(ellipse at center, rgba(255,230,184,.30), rgba(255,178,92,.16) 42%, rgba(255,132,55,.05) 68%, transparent 78%);
+    filter: blur(14px);
+    transition: opacity 1s ease, transform 1.2s ease;
+}
+body.lyrics-started .lyric-halo {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+    animation: haloBreath 5.2s ease-in-out infinite;
+}
+body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
+.karaoke-row.current-line {
+    color: #fff6e3;
+    text-shadow:
+        0 0 8px rgba(255,226,174,.95),
+        0 0 22px rgba(255,183,96,.78),
+        0 0 48px rgba(255,139,55,.46),
+        0 0 86px rgba(255,105,42,.24);
+}
+.lyric-dust { display: block; }
+@keyframes haloBreath {
+    0%,100% { opacity: .72; scale: .96; }
+    50% { opacity: 1; scale: 1.05; }
+}
+.couple-scene { width: min(440px, 96%); height: 184px; bottom: 2px; }
+.couple-star { animation: coupleTwinkle 2.4s ease-in-out infinite alternate; }
+.woman-hair, .woman-dress, .woman-flower, .man-scarf, .heart-fragment { transform-box: fill-box; }
+.woman-hair { transform-origin: 50% 8%; }
+.woman-dress { transform-origin: 50% 0%; }
+.man-scarf { transform-origin: 100% 20%; }
+.couple-scene.show .woman-hair { animation: womanHairFlow 2.8s ease-in-out .35s infinite alternate; }
+.couple-scene.show .woman-dress { animation: womanDressSway 3.2s ease-in-out .35s infinite alternate; }
+.couple-scene.show .woman-flower { animation: flowerGlow 1.8s ease-in-out .6s infinite alternate; transform-origin: center; }
+.couple-scene.show .man-scarf { animation: manScarfWave 2.6s ease-in-out .4s infinite alternate; }
+.couple-scene.show .heart-fragment { animation: heartFragmentFall 2.9s ease-in 1s forwards; }
+.couple-scene.show .woman-head { animation: womanHeadTurn 3.4s ease-in-out .5s forwards; transform-box: fill-box; transform-origin: 50% 85%; }
+@keyframes coupleTwinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes womanHairFlow { from { transform: rotate(-1.2deg) skewX(-1deg); } to { transform: rotate(2deg) skewX(2.5deg); } }
+@keyframes womanDressSway { from { transform: rotate(-.8deg) scaleX(.99); } to { transform: rotate(1.4deg) scaleX(1.025); } }
+@keyframes flowerGlow { from { transform: scale(.92); filter: brightness(.95); } to { transform: scale(1.12); filter: brightness(1.25); } }
+@keyframes manScarfWave { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes womanHeadTurn { 0% { transform: rotate(5deg); } 48% { transform: rotate(-4deg); } 100% { transform: rotate(2deg); } }
+@keyframes heartFragmentFall {
+    0% { opacity: 0; transform: translateY(-4px) rotate(0); }
+    22% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(34px) rotate(80deg); }
+}
+@media (max-width: 480px) {
+    .couple-scene { height: 166px; }
+    .lyric-halo { height: 132px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.lyrics-started .lyrics-box::before, body.lyrics-started .lyric-halo { animation: none; }
+}
+
+
+/* Amiri poetry font + audio-reactive light */
+:root { --energy: .28; }
+.karaoke-row, .lyric-placeholder, .letter-line {
+    font-family: 'Amiri', 'B Nazanin', Tahoma, serif;
+}
+.karaoke-row {
+    font-size: clamp(32px, 4.5vw, 47px);
+    font-weight: 700;
+    line-height: 1.72;
+}
+.lyric-placeholder { font-size: 23px; }
+.letter-line { font-size: 27px; line-height: 1.55; }
+.couple-scene { width: min(410px, 92%); height: 174px; bottom: 8px; }
+.lyrics-box {
+    border-color: rgb(255 190 112 / calc(.10 + var(--energy) * .20));
+    box-shadow:
+        inset 0 0 calc(34px + var(--energy) * 54px) rgb(255 151 57 / calc(.035 + var(--energy) * .10)),
+        0 0 calc(18px + var(--energy) * 58px) rgb(255 147 54 / calc(.025 + var(--energy) * .13));
+    transition: border-color .35s linear, box-shadow .35s linear;
+}
+.lyrics-box::before {
+    opacity: calc(.34 + var(--energy) * .66);
+    scale: calc(.88 + var(--energy) * .28);
+}
+body.lyrics-started .lyric-halo {
+    opacity: calc(.38 + var(--energy) * .62);
+    transform: translate(-50%,-50%) scale(calc(.88 + var(--energy) * .30));
+    filter: blur(calc(10px + var(--energy) * 10px)) brightness(calc(.82 + var(--energy) * .55));
+}
+body.scene-active .lyric-halo {
+    transform: translate(-50%,-88%) scale(calc(.82 + var(--energy) * .22));
+}
+.karaoke-row.current-line {
+    text-shadow:
+        0 0 calc(5px + var(--energy) * 8px) rgb(255 232 190 / calc(.62 + var(--energy) * .38)),
+        0 0 calc(13px + var(--energy) * 24px) rgb(255 183 96 / calc(.38 + var(--energy) * .48)),
+        0 0 calc(28px + var(--energy) * 58px) rgb(255 139 55 / calc(.18 + var(--energy) * .42)),
+        0 0 calc(52px + var(--energy) * 92px) rgb(255 105 42 / calc(.08 + var(--energy) * .30));
+}
+.lyric-dust { opacity: calc(.28 + var(--energy) * .72); transition: opacity .4s linear; }
+.sky { filter: brightness(calc(.82 + var(--energy) * .34)); transition: filter .45s linear; }
+.record {
+    box-shadow:
+        0 0 calc(18px + var(--energy) * 54px) rgb(255 157 66 / calc(.12 + var(--energy) * .34)),
+        inset 0 0 34px rgba(0,0,0,.72);
+    transition: box-shadow .4s linear;
+}
+@media (max-width: 480px) {
+    .karaoke-row { font-size: clamp(30px, 8.2vw, 39px); }
+    .letter-line { font-size: 24px; }
+    .couple-scene { height: 158px; }
+}
+
+
+/* Preview v5-style static halo (no audio-reactive sync) */
+.lyrics-box {
+    border-color: rgba(255,190,112,.16);
+    box-shadow: inset 0 0 54px rgba(255,151,57,.055), 0 0 34px rgba(255,147,54,.055);
+    transition: none;
+}
+.lyrics-box::before { opacity: 1; scale: 1; }
+body.lyrics-started .lyric-halo {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+    filter: blur(14px);
+}
+body.scene-active .lyric-halo { transform: translate(-50%,-88%) scale(.9); }
+.karaoke-row.current-line {
+    text-shadow:
+        0 0 8px rgba(255,226,174,.95),
+        0 0 22px rgba(255,183,96,.78),
+        0 0 48px rgba(255,139,55,.46),
+        0 0 86px rgba(255,105,42,.24);
+}
+.lyric-dust { opacity: 1; transition: none; }
+.sky { filter: none; transition: none; }
+.record { box-shadow: 0 0 34px rgba(255,157,66,.22), inset 0 0 34px rgba(0,0,0,.72); transition: none; }
+
+/* Preview v9: B Mitra size and shape like preview v2 */
+.karaoke-row, .lyric-placeholder, .letter-line {
+    font-family: 'B Mitra', 'Vazirmatn', Tahoma, sans-serif;
+}
+.karaoke-row {
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 400;
+    line-height: 1.65;
+}
+.lyric-placeholder { font-size: 19px; }
+.letter-line { font-size: 25px; line-height: 1.28; }
+@media (max-width: 480px) {
+    .karaoke-row { font-size: clamp(25px, 7vw, 34px); }
+    .letter-line { font-size: 22px; }
+}
+
 </style>
 </head>
 
@@ -1208,7 +1655,68 @@ body, button, input {
 
             <div class="lyrics-box">
 
-                <div class="lyrics" id="lyrics" aria-label="متن آهنگ"><div class="lyric-placeholder">برای شروع، دکمه پخش را بزن</div></div>
+                <div class="lyric-halo" aria-hidden="true"></div><div class="lyric-dust" aria-hidden="true"><span style="left:8%;--x:18px;--d:0s"></span><span style="left:17%;--x:-12px;--d:1.4s"></span><span style="left:27%;--x:22px;--d:2.6s"></span><span style="left:38%;--x:-18px;--d:0.7s"></span><span style="left:48%;--x:14px;--d:3.4s"></span><span style="left:57%;--x:-22px;--d:1.9s"></span><span style="left:66%;--x:18px;--d:4.2s"></span><span style="left:75%;--x:-14px;--d:0.3s"></span><span style="left:84%;--x:20px;--d:2.2s"></span><span style="left:92%;--x:-18px;--d:3.1s"></span></div><div class="lyrics" id="lyrics" aria-label="متن آهنگ"><div class="lyric-placeholder">برای شروع، دکمه پخش را بزن</div></div>
+                
+                <div class="letter-scene" id="letterScene" aria-hidden="true">
+                    <div class="letter-paper">
+                        <span class="letter-line">کجایی...</span>
+                        <span class="letter-line">برات می‌نویسم یه نامه</span>
+                        <span class="letter-line">کجایی که غم تو چشامه</span>
+                        <span class="letter-heart">♥</span>
+                    </div>
+                    <svg class="letter-pen" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M12 52 L18 34 L46 6 Q52 1 57 6 Q62 11 57 17 L29 45 Z" fill="#2f2118"/>
+                        <path d="M18 34 L29 45 L12 52 Z" fill="#d8a24a"/>
+                        <path d="M15 49 L24 40" stroke="#fff3d6" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M43 10 L54 21" stroke="#f2b65d" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                
+                <div class="couple-scene" id="coupleScene" aria-hidden="true">
+                    <svg viewBox="0 0 420 190" role="img" aria-label="مردی که دستش را به سوی زنی دراز کرده و قلبی شکسته میان آن‌هاست">
+                        <defs>
+                            <radialGradient id="coupleGlow" cx="50%" cy="42%" r="55%">
+                                <stop offset="0%" stop-color="#ffca7a" stop-opacity=".28"/>
+                                <stop offset="58%" stop-color="#ff9d4d" stop-opacity=".08"/>
+                                <stop offset="100%" stop-color="#ff9d4d" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ff7b72"/>
+                                <stop offset="100%" stop-color="#a92f3d"/>
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="210" cy="92" rx="190" ry="88" fill="url(#coupleGlow)"/>
+                        <circle class="couple-moon" cx="210" cy="42" r="25" fill="#ffe9bd" opacity=".9"/>
+                        <circle cx="220" cy="35" r="23" fill="#17100b" opacity=".82"/>
+                        <path d="M38 174 Q210 158 382 174" stroke="rgba(255,199,126,.35)" stroke-width="2" fill="none"/>
+                        <path class="heart-thread" d="M150 96 Q183 72 207 88 Q232 104 270 91" stroke="#ffc477" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <g class="man-figure">
+                            <circle cx="105" cy="58" r="15" fill="#1b130e" stroke="#f0b269" stroke-width="2"/>
+                            <path d="M105 74 L101 122 L88 168 M101 122 L118 168" stroke="#1b130e" stroke-width="15" stroke-linecap="round" fill="none"/>
+                            <path d="M105 74 L101 122 L88 168 M101 122 L118 168" stroke="rgba(240,178,105,.55)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <path d="M103 84 L82 112" stroke="#1b130e" stroke-width="11" stroke-linecap="round"/>
+                            <g class="man-arm">
+                                <path d="M106 84 L151 91" stroke="#1b130e" stroke-width="11" stroke-linecap="round"/>
+                                <circle cx="155" cy="91" r="6" fill="#e8b07c"/>
+                            </g>
+                        </g>
+                        <g class="woman-figure">
+                            <circle cx="315" cy="58" r="15" fill="#21131a" stroke="#f2a7a0" stroke-width="2"/>
+                            <path d="M300 52 Q315 34 331 52 Q337 82 327 96 Q315 86 303 96 Q294 80 300 52Z" fill="#2a1720"/>
+                            <path d="M315 74 L296 166 Q315 176 335 166 Z" fill="#24141d" stroke="rgba(242,167,160,.65)" stroke-width="2"/>
+                            <path d="M322 86 L343 113" stroke="#24141d" stroke-width="10" stroke-linecap="round"/>
+                            <g class="woman-arm">
+                                <path d="M309 86 L270 94" stroke="#24141d" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="266" cy="94" r="5.5" fill="#eec0ae"/>
+                            </g>
+                        </g>
+                        <g>
+                            <path class="heart-left" d="M209 82 C196 62 166 70 168 94 C170 114 194 126 209 142 L202 122 L214 113 L201 102 L211 94 Z" fill="url(#heartGrad)"/>
+                            <path class="heart-right" d="M211 82 C224 62 254 70 252 94 C250 114 226 126 211 142 L218 122 L206 113 L219 102 L209 94 Z" fill="url(#heartGrad)"/>
+                            <path class="heart-spark" d="M210 72 L214 84 L226 88 L214 92 L210 104 L206 92 L194 88 L206 84 Z" fill="#ffd28a"/>
+                        </g>
+                    </svg>
+                </div>
                 <div class="lyric-candle" aria-hidden="true"></div>
 
             </div>
@@ -1501,39 +2009,34 @@ document.addEventListener(
 
 
 const lyricRows = [
-    { start: 20.67, text: 'هر شب دل من کارش اینه' },
-    { start: 24.50, text: 'جلو عکسات میشینه' },
-    { start: 27.03, text: 'میدونم راهی نیست غیر از تنهایی' },
-    { start: 34.61, text: 'دنیام شده تاریک و تیره' },
-    { start: 38.15, text: 'داره قلبم میمیره' },
-    { start: 40.92, text: 'آخه امشب باز حس کردم اینجایی' },
-    { start: 48.80, text: 'گریه هر شب من' },
-    { start: 50.95, text: 'شده عادت تنهایی' },
-    { start: 53.99, text: 'عشق تو تو دل من' },
-    { start: 56.05, text: 'شده باعث رسوایی' },
-    { start: 58.93, text: 'وای از تنهایی' },
-    { start: 62.72, text: 'قلب دیوونه من' },
-    { start: 64.91, text: 'هنوزم دوست داره' },
-    { start: 67.72, text: 'همدم گریه من' },
-    { start: 69.98, text: 'شب و این در و دیواره' },
-    { start: 72.76, text: 'وای از تنهایی' },
-    { start: 103.89, text: 'شاید دیگه از یادت رفتم' },
-    { start: 107.87, text: 'دارم از پا می‌افتم' },
-    { start: 110.41, text: 'ولی باز قلب من آروم نمیشه' },
-    { start: 117.95, text: 'تنهام غم تو باز دوباره' },
-    { start: 121.49, text: 'تو دلم پا میذاره' },
-    { start: 124.30, text: 'تو که رفتی اون میمونه' },
-    { start: 126.74, text: 'همیشه' },
-    { start: 132.20, text: 'هرکی میبینه منو' },
-    { start: 134.42, text: 'میگه از دنیا سیره' },
-    { start: 137.22, text: 'تقصیر چشم تو بود' },
-    { start: 139.52, text: 'دل من بی‌تقصیره' },
-    { start: 142.27, text: 'وای از تنهایی' },
-    { start: 146.06, text: 'خسته خسته منم' },
-    { start: 148.30, text: 'دیگه طاقت ندارم' },
-    { start: 151.11, text: 'کاش بدونی عزیزم' },
-    { start: 153.36, text: 'هنوزم دوست دارم' },
-    { start: 155.84, text: 'تو واسه من دنیایی' }
+    { start: 47.20, text: 'امشبم مثل هر شب دوباره برات گریه کردم' },
+    { start: 53.92, text: 'گریه کردم...' },
+    { start: 56.50, text: 'گریه کردم که شاید بدونی بگی بر میگردم' },
+    { start: 64.92, text: 'امشبم زل زدم مثل هر شب به عکست رو دیوار' },
+    { start: 71.42, text: 'گریه کردم...' },
+    { start: 73.86, text: 'گریه کردم که شاید بگیری تو دستای سردم' },
+    { start: 81.04, text: 'کجایی بیا خیلی تنهام' },
+    { start: 85.78, text: 'کجایی که تاریکه دنیام' },
+    { start: 90.56, text: 'برات مینویسم یه نامه' },
+    { start: 94.68, text: 'کجایی که غم تو چشامه' },
+    { start: 101.32, text: 'کجایی که من بیقرارم' },
+    { start: 106.04, text: 'کجایی که طاقت ندارم' },
+    { start: 109.80, text: 'کجایی بیا بسه دوری' },
+    { start: 114.14, text: 'چجوری تونستی چجوری' },
+    { start: 160.60, text: 'امشبم مثل هر شب یه نامه برات مینویسم' },
+    { start: 167.32, text: 'مینویسم...' },
+    { start: 169.70, text: 'مینویسم میخواد خون بشه چشم خیسم' },
+    { start: 177.96, text: 'امشبم پر شده کاغذ از اسمت از اشک چشمم' },
+    { start: 184.88, text: 'مینویسم...' },
+    { start: 187.18, text: 'مینویسم میخوام باورت شه دیوونم عزیزم' },
+    { start: 194.04, text: 'کجایی بیا خیلی تنهام' },
+    { start: 199.20, text: 'کجایی که تاریکه دنیام' },
+    { start: 203.70, text: 'برات مینویسم یه نامه' },
+    { start: 208.14, text: 'کجایی که غم تو چشامه' },
+    { start: 214.84, text: 'کجایی که من بیقرارم' },
+    { start: 219.04, text: 'کجایی که طاقت ندارم' },
+    { start: 222.90, text: 'کجایی بیا بسه دوری' },
+    { start: 227.60, text: 'چجوری تونستی چجوری' }
 ];
 
 const lyricsElement = document.getElementById("lyrics");
@@ -1547,6 +2050,39 @@ lyricRows.forEach((line) => {
     row.appendChild(typedText);
     karaokeLineElements.push({ row, typedText });
     lyricsElement.appendChild(row);
+});
+
+
+
+const letterScene = document.getElementById("letterScene");
+const coupleScene = document.getElementById("coupleScene");
+const LETTER_LINES = new Set([8, 22]);
+const COUPLE_LINES = new Set([12, 26]);
+function toggleScene(scene, shouldShow) {
+    if (shouldShow && !scene.classList.contains("show")) {
+        scene.classList.remove("show");
+        void scene.offsetWidth;
+        scene.classList.add("show");
+    } else if (!shouldShow) {
+        scene.classList.remove("show");
+    }
+    scene.classList.toggle("paused", audio.paused);
+    return shouldShow;
+}
+function updateLetterScene(index, time) {
+    const letterShowing = toggleScene(letterScene, LETTER_LINES.has(index) && time >= lyricRows[index].start);
+    const coupleShowing = toggleScene(coupleScene, COUPLE_LINES.has(index) && time >= lyricRows[index].start);
+    document.body.classList.toggle("letter-active", letterShowing);
+    document.body.classList.toggle("couple-active", coupleShowing);
+    document.body.classList.toggle("scene-active", letterShowing || coupleShowing);
+}
+audio.addEventListener("play", () => {
+    letterScene.classList.remove("paused");
+    coupleScene.classList.remove("paused");
+});
+audio.addEventListener("pause", () => {
+    letterScene.classList.add("paused");
+    coupleScene.classList.add("paused");
 });
 
 let activeLineIndex = -1;
@@ -1563,9 +2099,12 @@ function updateKaraoke(time) {
         activeLineIndex = found;
         karaokeLineElements.forEach((item, index) => {
             item.row.classList.toggle("current-line", index === found);
+            item.row.classList.remove("prev-line", "next-line");
             item.typedText.textContent = "";
         });
     }
+
+    updateLetterScene(found, time);
 
     if (found >= 0) {
         const elapsed = Math.max(0, time - lyricRows[found].start);
